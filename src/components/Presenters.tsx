@@ -65,41 +65,41 @@ export function Presenters() {
                   type="button"
                   onClick={() => pick(p)}
                   aria-label={`בחרו את ${p.name}, ${p.role}`}
-                  className="flex flex-col items-center focus:outline-none"
+                  className="block w-full focus:outline-none"
                 >
-                  {/* פנס הבמה + דיוקן */}
+                  {/* פנס הבמה + כרטיס דיוקן */}
                   <span className="relative block">
                     <span
                       aria-hidden="true"
-                      className={`absolute -inset-3 rounded-full bg-gradient-to-br from-noga-teal/40 to-neon-purple/40 blur-xl transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-80'}`}
+                      className={`absolute -inset-2 rounded-[1.6rem] bg-gradient-to-br from-noga-teal/40 to-neon-purple/40 blur-xl transition-opacity duration-300 ${on ? 'opacity-100' : 'opacity-0 group-hover:opacity-80'}`}
                     />
                     <span
-                      className={`relative block rounded-full bg-gradient-to-br from-noga-teal via-noga-sun to-neon-purple p-[3px] shadow-xl transition-transform duration-300 ${on ? '' : 'group-hover:-translate-y-1'}`}
+                      className={`relative block rounded-[1.5rem] bg-gradient-to-br from-noga-teal via-noga-sun to-neon-purple p-[2px] shadow-xl transition-transform duration-300 ${on ? '' : 'group-hover:-translate-y-1'}`}
                     >
-                      <span className="relative block overflow-hidden rounded-full bg-noga-night">
+                      <span className="relative block aspect-[3/4] overflow-hidden rounded-[1.4rem] bg-noga-night">
                         <img
                           src={`/presenters/${p.id}.webp`}
                           alt={`${p.name}, פרזנטורית של נוגה`}
-                          width={240}
-                          height={240}
+                          width={480}
+                          height={640}
                           loading="lazy"
-                          className="h-28 w-28 rounded-full object-cover contrast-[1.05] saturate-[1.05] sm:h-32 sm:w-32"
+                          className="h-full w-full object-cover object-top contrast-[1.03] saturate-[1.05]"
                         />
-                        {/* ערפול שוליים כדי לאחד את הרקעים אל הבמה */}
+                        {/* הצללה תחתונה לשם ולתחום */}
                         <span
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full"
-                          style={{ boxShadow: 'inset 0 0 26px 10px rgba(20,24,70,0.85)' }}
+                          className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-noga-night via-noga-night/70 to-transparent"
                         />
+                        <span className="absolute inset-x-0 bottom-0 p-3 text-right">
+                          <span className="block font-display text-lg font-bold leading-tight text-white">{p.name}</span>
+                          <span className="block text-[11px] font-semibold text-noga-teal">{p.role}</span>
+                        </span>
                       </span>
                     </span>
                   </span>
-
-                  <h3 className="mt-4 font-display text-xl font-bold text-white">{p.name}</h3>
-                  <p className="text-xs font-semibold text-noga-teal/90">{p.role}</p>
                 </button>
 
-                <p className="mt-2 text-sm leading-snug text-white/70">"{p.line}"</p>
+                <p className="mt-3 text-sm leading-snug text-white/70">"{p.line}"</p>
 
                 <span
                   className={`mt-3 inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-xs font-bold transition ${on ? 'bg-noga-teal text-noga-night' : 'bg-white/10 text-white group-hover:bg-white/20'}`}
