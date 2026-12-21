@@ -1,12 +1,13 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import { RevealTitle } from './RevealTitle'
 import { ReelMaker } from './playground/ReelMaker'
-import { Bio, Challenge, Colors, Duel, HookLab, HookTest, Messages, Reels30, Script15 } from './playground/tools'
+import { Bio, Challenge, Colors, Duel, HookLab, HookTest, Messages, Reels30, Script15, WeekPlan } from './playground/tools'
 
 type Tool = { id: string; label: string; title: string; tip: string; Comp: ComponentType }
 
 const TOOLS: Tool[] = [
   { id: 'reel', label: 'מחולל רילס', title: 'מהתמונות שלכם לרילס אנכי', tip: 'הכי כיף כאן. שימו שש תמונות, כתבו פתיח, ותקבלו סרטון להורדה.', Comp: ReelMaker },
+  { id: 'week', label: 'תוכנית שבוע', title: 'תוכנית תוכן לשבוע', tip: 'בחרו תחום ותדירות, ותקבלו שבוע מסודר. אפשר להחליף עד שזה מרגיש שלכם.', Comp: WeekPlan },
   { id: 'hooks', label: 'פתיחים', title: 'מעבדת הפתיחים', tip: 'שתי השניות הראשונות מכריעות. התחילו מכאן.', Comp: HookLab },
   { id: 'duel', label: 'איזה פתיח עוצר', title: 'איזה פתיח עוצר גלילה', tip: 'חמישה זוגות. תבחרו, ואני אגיד לכם מה ראיתי.', Comp: Duel },
   { id: 'test', label: 'מבחן פתיח', title: 'מבחן הפתיח', tip: 'כתבו את המשפט שלכם ותראו איפה הוא מחזיק ואיפה לא.', Comp: HookTest },

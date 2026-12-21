@@ -239,3 +239,21 @@ export const DUELS: Duel[] = [
   { a: 'אתם לא יודעים מה קורה בעמוד העסק שלכם בלילה.', b: 'טיפים לניהול עמוד עסקי.', win: 'a', why: 'פנייה ישירה ופער ידע. כותרת של טיפים היא מה שכולם כבר גללו.' },
   { a: 'הנה הפרויקט החדש שלנו.', b: 'שנה שלמה חיכינו לרגע הזה, ותראו מה יצא.', win: 'b', why: 'יש כאן זמן ומתח. "הנה" בלי סיבה לא עוצר אף אצבע.' },
 ]
+
+// ---------- תוכנית שבוע ----------
+export type DayPlan = { day: string; kind: string; idea: string; hook: string }
+
+const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי']
+
+export function buildWeek(f: Field, goalId: string, perWeek: number, seed: number): DayPlan[] {
+  const goal = GOALS.find((g) => g.id === goalId) ?? GOALS[0]
+  const ideas = buildReels30(f)
+  const kinds = ['רילס קצר', 'פוסט עם תמונה', 'רילס קצר', 'סטורי בלי עריכה', 'רילס קצר']
+  const pickDays = perWeek >= 5 ? [0, 1, 2, 3, 4] : [0, 2, 4]
+  return pickDays.map((d, i) => ({
+    day: DAYS[d],
+    kind: kinds[d],
+    idea: ideas[(seed * 3 + i * 4 + d) % ideas.length],
+    hook: goal.templates[(i + seed) % goal.templates.length](f),
+  }))
+}
