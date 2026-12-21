@@ -11,17 +11,6 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "prompt-and-play-sepia.vercel.app"
-        }
-      ],
-      "destination": "https://www.promptandplay.co.il/:path*",
-      "permanent": true
-    },
-    {
       "source": "/",
       "has": [
         {
