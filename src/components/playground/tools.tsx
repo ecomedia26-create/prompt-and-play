@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Dices, RefreshCw, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import {
-  CHALLENGES, DUELS, FIELDS, GOALS, PALETTES, SCENARIOS, buildBio, buildReels30, buildScript, contrast, readableOn, scoreHook,
+  CHALLENGES, DUELS, FIELDS, GOALS, PALETTES, SCENARIOS, buildBio, buildReels30, buildWeek, buildScript, contrast, readableOn, scoreHook,
 } from '../../data/playground'
 import { waLink } from '../../lib/brand'
 import { usePgField } from '../../lib/pgState'
@@ -336,6 +336,48 @@ export function Duel() {
           </>
         )}
       </div>
+    </div>
+  )
+}
+
+export function WeekPlan() {
+  const [field, setField] = usePgField()
+  const [goal, setGoal] = useState('leads')
+  const [per, setPer] = useState(3)
+  const [seed, setSeed] = useState(0)
+  const [biz, setBiz] = useState('')
+  const plan = useMemo(() => buildWeek(fieldOf(field), goal, per, seed), [field, goal, per, seed])
+  const text = plan.map((d) => `${d.day}: ${d.kind}\nרעיון: ${d.idea}\nפתיח: ${d.hook}`).join('\n\n')
+  const wa = waLink(`היי נוגה, בניתי תוכנית שבוע ב${biz.trim() || 'מגרש'} ואשמח שנעבור עליה יחד ואולי נצלם אותה בסטודיו.`)
+  return (
+    <div>
+      <FieldPicker value={field} onChange={setField} />
+      <GoalPicker value={goal} onChange={setGoal} />
+      <div className="mt-4 flex flex-wrap items-center gap-3">
+        <label htmlFor="pp-biz" className="sr-only">שם העסק</label>
+        <input id="pp-biz" value={biz} onChange={(e) => setBiz(e.target.value)} maxLength={40} placeholder="שם העסק (לא חובה)" className={`${INPUT} max-w-xs`} />
+        <Chip active={per === 3} onClick={() => setPer(3)}>שלוש פעמים בשבוע</Chip>
+        <Chip active={per === 5} onClick={() => setPer(5)}>חמש פעמים בשבוע</Chip>
+      </div>
+      <ol className="mt-5 grid gap-3 sm:grid-cols-3" aria-live="polite">
+        {plan.map((d) => (
+          <li key={d.day} className="rounded-2xl bg-white/10 p-4 text-white">
+            <p className="text-xs font-bold text-noga-sun">יום {d.day} · {d.kind}</p>
+            <p className="mt-2 text-[15px] leading-relaxed">{d.idea}</p>
+            <p className="mt-2 text-sm text-white/75">פתיח: {d.hook}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button type="button" onClick={() => setSeed((n) => n + 1)} className="inline-flex items-center gap-2 rounded-full bg-noga-teal px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-110">
+          <RefreshCw className="h-4 w-4" /> תוכנית אחרת
+        </button>
+        <CopyButton text={text} label="העתקת התוכנית" />
+        <a href={wa} target="_blank" rel="noopener noreferrer" className="rounded-full bg-noga-sun px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-110">
+          נעבור עליה יחד
+        </a>
+      </div>
+      <EcoCta line="רוצים שנצלם את השבוע הזה יחד בסטודיו? אתם מוזמנים." />
     </div>
   )
 }

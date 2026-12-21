@@ -13,6 +13,7 @@ import { Legal } from './components/Legal'
 import { Intro } from './components/Intro'
 import { Library } from './components/Library'
 import { Manifesto } from './components/Manifesto'
+import { NogaGuide } from './components/NogaGuide'
 import { Presenters } from './components/Presenters'
 import { Playground } from './components/Playground'
 import { PaperPlane } from './components/PaperPlane'
@@ -43,6 +44,7 @@ export default function App() {
       <main>
         <Hero />
         <Playground />
+        <NogaGuide />
         <Presenters />
         <ToolsMarquee calm={reduced} />
         <HowItWorks />
