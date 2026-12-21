@@ -7,6 +7,8 @@ import { CloudSky } from './components/CloudSky'
 import { CopyFlight } from './components/CopyFlight'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { YourName } from './components/YourName'
+import { BizCheck } from './components/BizCheck'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Legal } from './components/Legal'
@@ -44,7 +46,9 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <YourName />
         <Playground />
+        <BizCheck />
         <NogaVideo />
         <NogaGuide />
         <Presenters />
