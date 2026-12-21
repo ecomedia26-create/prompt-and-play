@@ -14,6 +14,7 @@ import { Intro } from './components/Intro'
 import { Library } from './components/Library'
 import { Manifesto } from './components/Manifesto'
 import { NogaGuide } from './components/NogaGuide'
+import { NogaVideo } from './components/NogaVideo'
 import { Presenters } from './components/Presenters'
 import { Playground } from './components/Playground'
 import { PaperPlane } from './components/PaperPlane'
@@ -44,6 +45,7 @@ export default function App() {
       <main>
         <Hero />
         <Playground />
+        <NogaVideo />
         <NogaGuide />
         <Presenters />
         <ToolsMarquee calm={reduced} />
