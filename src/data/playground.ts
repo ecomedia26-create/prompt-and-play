@@ -77,3 +77,155 @@ export const CHALLENGES: { title: string; body: string }[] = [
   { title: 'הכי קטן', body: 'מצאו את הפרט הכי קטן בעבודה שלכם שאף אחד לא שם לב אליו, וצלמו אותו בלבד.' },
   { title: 'שלט ליום אחד', body: 'כתבו על דף שלט של משפט אחד שמסביר מה אתם עושים, תלו אותו בעסק וצלמו.' },
 ]
+
+// ---------- תסריט של 15 שניות ----------
+export type ScriptRow = { time: string; role: string; voice: string; screen: string }
+
+export function buildScript(f: Field, goalId: string, hook: string): ScriptRow[] {
+  const bodies: Record<string, { voice: (f: Field) => string; screen: (f: Field) => string; proof: (f: Field) => string; proofScreen: string }> = {
+    leads: {
+      voice: (x) => `${x.mistake}.`,
+      screen: () => 'כותרת גדולה על הפריים, קצת תנועה בטלפון',
+      proof: () => 'אצלנו זה נראה אחרת. תראו.',
+      proofScreen: 'שני צילומים קצרים של העבודה שלכם, חיתוך כל שנייה וחצי',
+    },
+    work: {
+      voice: (x) => `${x.thing}.`,
+      screen: () => 'תקריב אחד, בלי פילטר, ידיים או כלי עבודה בפריים',
+      proof: (x) => `מאחורי זה: ${x.hidden}.`,
+      proofScreen: 'שוט רחב של המקום ואז תקריב על פרט קטן',
+    },
+    story: {
+      voice: (x) => `${x.hidden}.`,
+      screen: () => 'צילום רציף בטלפון, בלי עריכה, אור טבעי',
+      proof: () => 'זה לא תמיד יפה. זה תמיד אמיתי.',
+      proofScreen: 'פרט שאף לקוח לא רואה, תקריב ארוך',
+    },
+  }
+  const b = bodies[goalId] ?? bodies.leads
+  return [
+    { time: '0-2', role: 'הוק', voice: hook, screen: 'כותרת על המסך, מבט למצלמה או תקריב חזק' },
+    { time: '2-6', role: 'מצב', voice: b.voice(f), screen: b.screen(f) },
+    { time: '6-12', role: 'הוכחה', voice: b.proof(f), screen: b.proofScreen },
+    { time: '12-15', role: 'פעולה אחת', voice: 'כתבו לנו הודעה ונדבר.', screen: 'כרטיס סיום עם שם העסק ופרטי קשר' },
+  ]
+}
+
+// ---------- 30 ימי רילס ----------
+export function buildReels30(f: Field): string[] {
+  const t = f.thing
+  const h = f.hidden
+  const m = f.mistake
+  return [
+    `${t}, עשר שניות בלי מילים.`,
+    `${h}: צילום אחד רציף.`,
+    `טעות נפוצה: ${m}. מה עושים במקום.`,
+    'שאלה שלקוחות שואלים שוב ושוב, תשובה בעשר שניות.',
+    'לפני ואחרי מאותה זווית.',
+    'שלושה דברים שלא ידעתם עלינו, כל אחד בשוט אחד.',
+    'מה קורה אצלנו בשעה הראשונה של היום.',
+    'הכלי האהוב עליי, ולמה נתתי לו שם.',
+    'סיפור קצר על לקוח שחזר. בלי שם ובלי פרטים מזהים.',
+    `${t}, אבל מזווית של שניים מהצוות.`,
+    'מה בחרנו לא לעשות בעבודה, ולמה.',
+    'סיכום שבוע בארבע תמונות.',
+    `${m}: איך מזהים את זה בעצמכם.`,
+    'הצבע של השבוע, חמש תמונות סביב אותו גוון.',
+    'מה אפשר לעשות אצלנו בשבע שניות.',
+    `${h}, הפעם בהילוך איטי.`,
+    'שאלה לעוקבים: מה הייתם רוצים לראות כאן?',
+    'מיתוס אחד בתחום שלנו ומה האמת.',
+    'עשר שניות של הרגע שבו העבודה מסתיימת.',
+    `${t}, מקרוב מאוד.`,
+    'איך נראה יום עבודה אצלנו, בשלוש שניות לכל שעה.',
+    'מה למדנו השנה, משפט אחד.',
+    'אחורה בזמן: משהו שעשינו בהתחלה ומה היינו עושים היום.',
+    'מי עומד מאחורי העסק, שלוש שניות של פנים.',
+    `תשובה לתגובה אחת מהשבוע, בוידאו.`,
+    'הפרט הכי קטן שאף אחד לא שם לב אליו.',
+    `${t}, אבל בלי להגיד מה זה. תנו להם לנחש.`,
+    'שלט ליום אחד: משפט שמסביר מה אנחנו עושים.',
+    'ההמלצה שלנו לשבוע הבא, טיפ אחד בלבד.',
+    'תודה לעוקבים: ריל אישי, בלי מוזיקה, חמש עשרה שניות.',
+  ]
+}
+
+// ---------- ביו ----------
+export function buildBio(o: { name: string; promise: string; city: string; cta: string; search: string }): string[] {
+  const n = o.name.trim() || 'העסק שלכם'
+  const p = o.promise.trim() || 'מה שאתם עושים בשורה אחת'
+  const c = o.city.trim()
+  const a = o.cta.trim() || 'הודעה לקביעת תור'
+  const loc = c ? ` | ${c}` : ''
+  return [`${p}${loc}\n${a}`, `${n}: ${p}\n${c ? c + '. ' : ''}${a}`, `מחפשים ${o.search}? ${n}${c ? ', ' + c : ''}.\n${a}`]
+}
+
+// ---------- הודעות ללקוחות קיימים ----------
+export type Scenario = { id: string; label: string; note: string; make: (o: { biz: string; cust: string }) => string[] }
+
+const hi = (c: string) => (c.trim() ? `היי ${c.trim()}` : 'היי')
+
+export const SCENARIOS: Scenario[] = [
+  {
+    id: 'review',
+    label: 'בקשת ביקורת בגוגל',
+    note: 'לשלוח רק ללקוח שסיימתם איתו עבודה והיה מרוצה.',
+    make: ({ biz, cust }) => [
+      `${hi(cust)}, תודה שבחרת ב${biz}. אם נהנית מהעבודה, ביקורת קצרה בגוגל תעזור לנו מאוד. זה לוקח דקה. אשמח לשלוח לך את הקישור.`,
+      `${hi(cust)}, שמחנו לעבוד איתך. אם מתאים לך, אשמח לשתי שורות בגוגל על איך היה. תודה גדולה.`,
+    ],
+  },
+  {
+    id: 'refer',
+    label: 'הפניית חבר',
+    note: 'בלי הבטחות ובלי לחץ. השאירו את ההחלטה אצלו.',
+    make: ({ biz, cust }) => [
+      `${hi(cust)}, אם יש מישהו שמתאים לו מה שאנחנו עושים ב${biz}, אשמח אם תעביר לו את המספר שלנו. זה הכי שווה מפה לאוזן.`,
+      `${hi(cust)}, חשבתי עליך. אם מישהו מהחברים או מהעסקים שאתה מכיר מחפש משהו כזה, נשמח להכיר. תודה.`,
+    ],
+  },
+  {
+    id: 'back',
+    label: 'חזרה ללקוח שנעלם',
+    note: 'הודעה אחת, בלי המשכים. אם אין תשובה, עוצרים.',
+    make: ({ biz, cust }) => [
+      `${hi(cust)}, עבר קצת זמן מאז שדיברנו. ב${biz} יש כמה דברים חדשים, ורציתי לשאול אם יש משהו שאפשר לעזור בו.`,
+      `${hi(cust)}, מה שלומך? רק רציתי לוודא שהכול בסדר עם מה שעשינו יחד, ולהגיד שאנחנו כאן.`,
+    ],
+  },
+  {
+    id: 'remind',
+    label: 'תזכורת לתור או פגישה',
+    note: 'קצרה, עם הפרט האחד שחשוב.',
+    make: ({ biz, cust }) => [
+      `${hi(cust)}, תזכורת קטנה מ${biz}: מחכים לך בתור שקבענו. אם משהו השתנה, כתוב לי ונסדר.`,
+      `${hi(cust)}, מחר אצלנו. אם צריך להזיז, עדיף שתכתוב לי היום. נתראה.`,
+    ],
+  },
+]
+
+// ---------- צבעים ----------
+export type Palette = { id: string; label: string; colors: { name: string; hex: string }[] }
+
+export const PALETTES: Palette[] = [
+  { id: 'calm', label: 'רגוע', colors: [{ name: 'רקע', hex: '#F4F1EA' }, { name: 'טקסט', hex: '#1F2A24' }, { name: 'ראשי', hex: '#2F7D5B' }, { name: 'משני', hex: '#9DB8A8' }, { name: 'הדגשה', hex: '#E0B15C' }] },
+  { id: 'warm', label: 'חם', colors: [{ name: 'רקע', hex: '#FFF4E8' }, { name: 'טקסט', hex: '#3A1F14' }, { name: 'ראשי', hex: '#C8502B' }, { name: 'משני', hex: '#F1B58E' }, { name: 'הדגשה', hex: '#7A2E1C' }] },
+  { id: 'pro', label: 'מקצועי', colors: [{ name: 'רקע', hex: '#F5F7FA' }, { name: 'טקסט', hex: '#0F1B2D' }, { name: 'ראשי', hex: '#1F4E8C' }, { name: 'משני', hex: '#8FA7C4' }, { name: 'הדגשה', hex: '#E8A33D' }] },
+  { id: 'energy', label: 'אנרגטי', colors: [{ name: 'רקע', hex: '#FFFFFF' }, { name: 'טקסט', hex: '#14142B' }, { name: 'ראשי', hex: '#6D28D9' }, { name: 'משני', hex: '#2EE6D0' }, { name: 'הדגשה', hex: '#FFD23F' }] },
+  { id: 'lux', label: 'יוקרתי', colors: [{ name: 'רקע', hex: '#14120F' }, { name: 'טקסט', hex: '#F3EBDD' }, { name: 'ראשי', hex: '#C9A45C' }, { name: 'משני', hex: '#5A4A32' }, { name: 'הדגשה', hex: '#8E2F2F' }] },
+  { id: 'nature', label: 'טבעי', colors: [{ name: 'רקע', hex: '#F2EFE4' }, { name: 'טקסט', hex: '#26301F' }, { name: 'ראשי', hex: '#5C7A3A' }, { name: 'משני', hex: '#B9C79B' }, { name: 'הדגשה', hex: '#A8613B' }] },
+]
+
+function lum(hex: string) {
+  const v = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+  return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]
+}
+
+export function contrast(a: string, b: string) {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p)
+  return (x + 0.05) / (y + 0.05)
+}
+
+export function readableOn(bg: string) {
+  return contrast(bg, '#FFFFFF') >= contrast(bg, '#111111') ? '#FFFFFF' : '#111111'
+}

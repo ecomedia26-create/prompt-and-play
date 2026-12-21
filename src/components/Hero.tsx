@@ -53,6 +53,17 @@ export function Hero() {
   return (
     <section id="top" className="relative pt-36 pb-12 sm:pt-44 sm:pb-16">
       <motion.div style={{ y: lift, opacity: fade, filter: blur }} className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <motion.a
+          href="#playground"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.05 }}
+          className="mx-auto mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-[#141846]/45 py-1.5 pe-4 ps-1.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-[#141846]/65"
+        >
+          <img src="/noga.webp" alt="" aria-hidden width={32} height={32} className="h-8 w-8 rounded-full border-2 border-noga-teal object-cover object-top" />
+          <span>המגרש של נוגה: כלים חינמיים ליצירה</span>
+          <span aria-hidden className="text-noga-teal">←</span>
+        </motion.a>
         <div className="[perspective:900px]">
           <motion.h1
             dir="ltr"
@@ -65,7 +76,7 @@ export function Hero() {
                 initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 transition={{ delay: 0.1 + i * 0.14, type: 'spring', stiffness: 110, damping: 16 }}
-                className={`inline-block ${w === '&' ? 'mx-3 font-light text-white/70' : ''}`}
+                className={`inline-block ${w === '&' ? 'mx-3 bg-gradient-to-b from-noga-teal to-noga-sun bg-clip-text font-light text-transparent' : ''}`}
               >
                 {w}
               </motion.span>
@@ -130,11 +141,21 @@ export function Hero() {
         </motion.div>
 
         <motion.a
+          href="#playground"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.65 }}
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-noga-teal px-6 py-3 text-base font-bold text-ink shadow-lg shadow-[#141846]/25 transition hover:brightness-110"
+        >
+          לשחק עם נוגה: רילס, תסריטים, ביו וצבעים
+        </motion.a>
+
+        <motion.a
           href="https://www.ecomedia.co.il/calculator"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/40 px-5 py-2.5 text-sm font-bold text-white transition hover:bg-white/15 sm:text-base"
+          className="mt-4 block text-sm font-bold underline-offset-4 hover:underline text-white transition hover:bg-white/15 sm:text-base"
         >
           צריכים סרטון או אתר לעסק? קבלו הצעת מחיר
           <span aria-hidden="true">←</span>
