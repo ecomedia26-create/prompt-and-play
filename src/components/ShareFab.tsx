@@ -61,7 +61,7 @@ export function ShareFab() {
         aria-expanded={open}
         aria-label="שיתוף האתר עם חברים"
         title="שתפו עם חברים"
-        className="fixed bottom-[8.25rem] left-6 z-[59] grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-[#1c2160]/90 text-white shadow-lg backdrop-blur transition hover:bg-[#262c78] sm:bottom-20 sm:left-5"
+        className="fixed bottom-[7.25rem] left-3 z-[59] grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-full border border-white/25 bg-[#1c2160]/90 text-white shadow-lg backdrop-blur transition hover:bg-[#262c78] sm:bottom-20 sm:left-5"
       >
         {open ? <X className="h-5 w-5" /> : <Share2 className="h-5 w-5" />}
       </button>
