@@ -116,7 +116,7 @@ export function Hero() {
           transition={{ delay: 0.3 }}
           className="mx-auto mt-5 max-w-xl text-xl font-medium leading-snug text-white [text-shadow:0_1px_10px_rgba(18,20,70,.45)] sm:text-2xl"
         >
-          {FREE} פרומפטים מוכנים ל-AI שעושים עבודה אמיתית לעסק שלכם. בחינם.
+          {FREE} פרומפטים מוכנים שעושים עבודה אמיתית לעסק שלכם. בחינם.
         </motion.p>
 
         <motion.form
@@ -132,7 +132,7 @@ export function Hero() {
             type="search"
             value={query}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder={narrow ? 'מה AI יעשה לעסק שלכם?' : 'מה תרצו ש-AI יעשה לעסק שלכם?'}
+            placeholder={narrow ? 'מה העסק שלכם צריך?' : 'מה תרצו לעשות היום לעסק שלכם?'}
             aria-label="חיפוש פרומפט"
             className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-[#141846] outline-none placeholder:text-[#141846]/45 sm:text-lg"
           />
