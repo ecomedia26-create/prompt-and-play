@@ -22,6 +22,7 @@ import { Playground } from './components/Playground'
 import { PaperPlane } from './components/PaperPlane'
 import { ProTips } from './components/ProTips'
 import { ToolsMarquee } from './components/ToolsMarquee'
+import { VideoRequest } from './components/VideoRequest'
 import { WhatsAppFab } from './components/WhatsAppFab'
 import { ShareFab } from './components/ShareFab'
 import { useEffect } from 'react'
@@ -51,6 +52,7 @@ export default function App() {
         <BizCheck />
         <NogaVideo />
         <NogaGuide />
+        <VideoRequest />
         <Presenters />
         <ToolsMarquee calm={reduced} />
         <HowItWorks />
