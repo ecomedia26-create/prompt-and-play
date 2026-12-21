@@ -1,13 +1,14 @@
 import { useEffect, useState, type ComponentType } from 'react'
 import { RevealTitle } from './RevealTitle'
 import { ReelMaker } from './playground/ReelMaker'
-import { Bio, Challenge, Colors, HookLab, HookTest, Messages, Reels30, Script15 } from './playground/tools'
+import { Bio, Challenge, Colors, Duel, HookLab, HookTest, Messages, Reels30, Script15 } from './playground/tools'
 
 type Tool = { id: string; label: string; title: string; tip: string; Comp: ComponentType }
 
 const TOOLS: Tool[] = [
   { id: 'reel', label: 'מחולל רילס', title: 'מהתמונות שלכם לרילס אנכי', tip: 'הכי כיף כאן. שימו שש תמונות, כתבו פתיח, ותקבלו סרטון להורדה.', Comp: ReelMaker },
   { id: 'hooks', label: 'פתיחים', title: 'מעבדת הפתיחים', tip: 'שתי השניות הראשונות מכריעות. התחילו מכאן.', Comp: HookLab },
+  { id: 'duel', label: 'איזה פתיח עוצר', title: 'איזה פתיח עוצר גלילה', tip: 'חמישה זוגות. תבחרו, ואני אגיד לכם מה ראיתי.', Comp: Duel },
   { id: 'test', label: 'מבחן פתיח', title: 'מבחן הפתיח', tip: 'כתבו את המשפט שלכם ותראו איפה הוא מחזיק ואיפה לא.', Comp: HookTest },
   { id: 'script', label: 'תסריט 15 שניות', title: 'תסריט לרילס של חמש עשרה שניות', tip: 'ארבעה צעדים, שנייה אחר שנייה. ככה אני מתחילה כל סרטון.', Comp: Script15 },
   { id: 'days', label: '30 ימי רילס', title: 'שלושים רעיונות לשלושים ימים', tip: 'אין צורך להעלות הכול. תבחרו שלושה ותתחילו מהם.', Comp: Reels30 },
