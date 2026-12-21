@@ -28,7 +28,7 @@ export function EcoLogo({ compact = false }: { compact?: boolean }) {
         </span>
         {!compact && (
           <span className="mt-1 hidden text-[10px] font-medium sm:block tracking-[0.25em] text-neon-blue/70">
-            5D · AI VIDEO · BOTS
+            סטודיו · וידאו · תוכן
           </span>
         )}
       </motion.span>
