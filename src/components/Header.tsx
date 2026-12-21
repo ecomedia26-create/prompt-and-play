@@ -5,6 +5,8 @@ import { useSound } from '../lib/sound'
 import { EcoLogo } from './EcoLogo'
 
 const NAV = [
+  { href: '#playground', label: 'המגרש של נוגה' },
+  { href: '#cast', label: 'הפרזנטורים' },
   { href: '#library', label: 'הספרייה' },
   { href: '#how', label: 'איך זה עובד' },
   { href: '#tips', label: 'טיפים' },

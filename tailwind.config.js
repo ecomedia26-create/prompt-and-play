@@ -8,6 +8,7 @@ export default {
         neon: { blue: '#00F0FF', purple: '#9333EA' },
         wa: { DEFAULT: '#25D366', dark: '#128C7E' },
         ink: '#1c2160',
+        noga: { teal: '#2EE6D0', sun: '#FFD23F', night: '#141846' },
       },
       fontFamily: {
         sans: ['Heebo', 'Rubik', 'system-ui', 'sans-serif'],
