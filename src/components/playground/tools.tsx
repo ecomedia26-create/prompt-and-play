@@ -2,8 +2,9 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Dices, RefreshCw, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import {
-  CHALLENGES, FIELDS, GOALS, PALETTES, SCENARIOS, buildBio, buildReels30, buildScript, contrast, readableOn, scoreHook,
+  CHALLENGES, DUELS, FIELDS, GOALS, PALETTES, SCENARIOS, buildBio, buildReels30, buildScript, contrast, readableOn, scoreHook,
 } from '../../data/playground'
+import { waLink } from '../../lib/brand'
 import { usePgField } from '../../lib/pgState'
 import { CopyButton, EcoCta, FieldPicker, GoalPicker, INPUT, Legend, Row, Chip } from './ui'
 
@@ -73,6 +74,16 @@ export function HookTest() {
         ))}
       </ul>
       <p className="mt-4 text-xs text-white/60">זה משחק, לא מדע. פתיח טוב עדיין נבחן על המסך.</p>
+      {started && score >= 3 && (
+        <a
+          href={waLink(`היי נוגה, זה הפתיח שלי ממגרש המשחקים (${score} מתוך 5): "${text.trim()}". מה דעתך?`)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-4 inline-flex rounded-full bg-noga-sun px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-110"
+        >
+          שלחו לנוגה לחוות דעה
+        </a>
+      )}
       <EcoCta line="רוצים שנעבור יחד על הסרטונים שלכם ונחדד אותם?" />
     </div>
   )
@@ -258,6 +269,73 @@ export function Challenge() {
       </button>
       <Legend>{''}</Legend>
       <EcoCta line="יצא משהו יפה? שלחו לנו, נשמח לראות." />
+    </div>
+  )
+}
+
+export function Duel() {
+  const [i, setI] = useState(0)
+  const [pick, setPick] = useState<'a' | 'b' | null>(null)
+  const [right, setRight] = useState(0)
+  const done = i >= DUELS.length
+  const d = DUELS[Math.min(i, DUELS.length - 1)]
+  const choose = (k: 'a' | 'b') => {
+    if (pick) return
+    setPick(k)
+    if (k === d.win) setRight((r) => r + 1)
+  }
+  const next = () => {
+    setPick(null)
+    setI((n) => n + 1)
+  }
+  const again = () => {
+    setI(0)
+    setPick(null)
+    setRight(0)
+  }
+  if (done) {
+    return (
+      <div>
+        <div className="rounded-2xl bg-white/10 p-5 text-white" aria-live="polite">
+          <p className="font-display text-2xl font-bold text-noga-sun">{right} מתוך {DUELS.length}</p>
+          <p className="mt-2 text-[15px] text-white/90">
+            {right >= 4 ? 'יש לכם עין של עורך. עכשיו כתבו פתיח משלכם.' : right >= 2 ? 'לא רע בכלל. המבחן והמעבדה יחדדו את העין.' : 'זה בסדר, גם אני טעיתי בהתחלה. נסו את המעבדה.'}
+          </p>
+        </div>
+        <button type="button" onClick={again} className="mt-4 inline-flex items-center gap-2 rounded-full bg-noga-teal px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-110">
+          <RefreshCw className="h-4 w-4" /> עוד סבב
+        </button>
+        <EcoCta line="רוצים סרטונים שנבנו כך מההתחלה?" />
+      </div>
+    )
+  }
+  const btn = (k: 'a' | 'b', text: string) => {
+    const state = !pick ? 'bg-white/10 hover:bg-white/15' : k === d.win ? 'bg-noga-teal/25 ring-2 ring-noga-teal' : pick === k ? 'bg-white/5 ring-2 ring-white/30' : 'bg-white/5 opacity-60'
+    return (
+      <button type="button" onClick={() => choose(k)} disabled={!!pick} className={`w-full rounded-2xl p-4 text-start text-[15px] text-white transition ${state}`}>
+        {text}
+      </button>
+    )
+  }
+  return (
+    <div>
+      <p className="mb-3 text-sm text-white/70">סבב {i + 1} מתוך {DUELS.length}. איזה פתיח היה עוצר לכם את האצבע?</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {btn('a', d.a)}
+        {btn('b', d.b)}
+      </div>
+      <div className="mt-4 min-h-[3.5rem]" aria-live="polite">
+        {pick && (
+          <>
+            <p className="text-[15px] text-white/90">
+              <span className="font-bold text-noga-sun">{pick === d.win ? 'בול. ' : 'כמעט. '}</span>{d.why}
+            </p>
+            <button type="button" onClick={next} className="mt-3 rounded-full bg-noga-teal px-5 py-2 text-sm font-bold text-ink transition hover:brightness-110">
+              {i + 1 < DUELS.length ? 'הבא' : 'לתוצאה'}
+            </button>
+          </>
+        )}
+      </div>
     </div>
   )
 }
