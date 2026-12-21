@@ -1,6 +1,6 @@
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { Search } from 'lucide-react'
-import { useEffect, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { PROPRIETARY, SKILLS } from '../data/skills'
 import { useIsTouch, usePrefersReducedMotion } from '../hooks/useIsTouch'
 import { useA11y } from '../lib/a11y'
@@ -44,6 +44,14 @@ export function Hero() {
     return () => window.removeEventListener('pointermove', move)
   }, [touch, still, mx, my])
 
+  // וידאו הרקע נטען רק אחרי שהעמוד עלה, כדי לא לעכב את המסך הראשון בנייד
+  const [showVideo, setShowVideo] = useState(false)
+  useEffect(() => {
+    if (still) return
+    const t = window.setTimeout(() => setShowVideo(true), 600)
+    return () => window.clearTimeout(t)
+  }, [still])
+
   const onSubmit = (e: FormEvent) => {
     e.preventDefault()
     play('click')
@@ -51,7 +59,25 @@ export function Hero() {
   }
 
   return (
-    <section id="top" className="relative pt-36 pb-12 sm:pt-44 sm:pb-16">
+    <section id="top" className="relative overflow-hidden pt-36 pb-12 sm:pt-44 sm:pb-16">
+      {/* רקע: עבודות אמיתיות של הסטודיו רצות מאחורי הכותרת, מתחת לשכבת צבע ששומרת על קריאות */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
+        <img src="/videos/hero-loop.jpg" alt="" className="absolute inset-0 h-full w-full object-cover" />
+        {showVideo && !still && (
+          <video
+            src="/videos/hero-loop.mp4"
+            poster="/videos/hero-loop.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#141846]/70 via-[#2a1a78]/40 to-[#141846]/85" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_30%,rgba(46,230,208,.18),transparent_60%)]" />
+      </div>
       <motion.div style={{ y: lift, opacity: fade, filter: blur }} className="relative z-10 mx-auto max-w-3xl px-4 text-center sm:px-6">
         <motion.a
           href="#playground"

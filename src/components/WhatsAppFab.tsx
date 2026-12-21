@@ -16,7 +16,7 @@ export function WhatsAppFab() {
       onClick={() => play('click')}
       style={{ opacity }}
       aria-label="שלחו הודעת וואטסאפ לאקו מדיה"
-      className="group fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-full bg-wa p-3.5 text-void shadow-lg shadow-black/20"
+      className="group fixed bottom-4 left-3 z-50 flex items-center gap-2 rounded-full bg-wa p-2.5 sm:bottom-5 sm:left-5 sm:p-3.5 text-void shadow-lg shadow-black/20"
     >
       <WhatsAppIcon className="h-6 w-6" />
       <span className="hidden max-w-0 overflow-hidden whitespace-nowrap font-bold transition-all duration-300 group-hover:max-w-xs sm:inline">
