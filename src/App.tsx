@@ -12,6 +12,7 @@ import { BizCheck } from './components/BizCheck'
 import { SketchReveal } from './components/SketchReveal'
 import { ColorLab } from './components/ColorLab'
 import { QrLab } from './components/QrLab'
+import { PostTitle } from './components/PostTitle'
 import { ThemeBar } from './components/ThemeBar'
 import { TouchSparks } from './components/TouchSparks'
 import { ScrollRainbow } from './components/ScrollRainbow'
@@ -60,6 +61,7 @@ export default function App() {
         <Playground />
         <BizCheck />
         <QrLab />
+        <PostTitle />
         <SketchReveal />
         <NogaVideo />
         <NogaGuide />
