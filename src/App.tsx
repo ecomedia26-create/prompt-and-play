@@ -12,6 +12,7 @@ import { BizCheck } from './components/BizCheck'
 import { SketchReveal } from './components/SketchReveal'
 import { ColorLab } from './components/ColorLab'
 import { QrLab } from './components/QrLab'
+import { ThemeBar } from './components/ThemeBar'
 import { TouchSparks } from './components/TouchSparks'
 import { ScrollRainbow } from './components/ScrollRainbow'
 import { Hero } from './components/Hero'
@@ -53,6 +54,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <ThemeBar />
         <YourName />
         <ColorLab />
         <Playground />

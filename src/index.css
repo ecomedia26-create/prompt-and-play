@@ -3,7 +3,18 @@
 @tailwind utilities;
 
 @layer base {
-  html { scroll-behavior: smooth; background: linear-gradient(180deg, #29337a 0%, #6574d8 45%, #f3c4d6 100%) fixed #2a3478; }
+  /* צבעי המגרש כמשתנים, כדי ש"צבעו את האתר" יחליף את כולם בלחיצה */
+  :root {
+    --c-teal: 46 230 208;
+    --c-sun: 255 210 63;
+    --c-night: 20 24 70;
+    --c-purple: 147 51 234;
+    --c-blue: 0 240 255;
+    --pg-a: #29337a;
+    --pg-b: #6574d8;
+    --pg-c: #f3c4d6;
+  }
+  html { scroll-behavior: smooth; background: linear-gradient(180deg, var(--pg-a) 0%, var(--pg-b) 45%, var(--pg-c) 100%) fixed var(--pg-a); }
   body {
     font-family: Heebo, Rubik, system-ui, sans-serif;
     line-height: 1.6;

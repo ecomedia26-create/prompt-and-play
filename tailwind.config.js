@@ -5,10 +5,10 @@ export default {
     extend: {
       colors: {
         void: { DEFAULT: '#070709', 900: '#070709', 800: '#0b0c10', 700: '#12131a' },
-        neon: { blue: '#00F0FF', purple: '#9333EA' },
+        neon: { blue: 'rgb(var(--c-blue) / <alpha-value>)', purple: 'rgb(var(--c-purple) / <alpha-value>)' },
         wa: { DEFAULT: '#25D366', dark: '#128C7E' },
         ink: '#1c2160',
-        noga: { teal: '#2EE6D0', sun: '#FFD23F', night: '#141846' },
+        noga: { teal: 'rgb(var(--c-teal) / <alpha-value>)', sun: 'rgb(var(--c-sun) / <alpha-value>)', night: 'rgb(var(--c-night) / <alpha-value>)' },
       },
       fontFamily: {
         sans: ['Heebo', 'Rubik', 'system-ui', 'sans-serif'],
