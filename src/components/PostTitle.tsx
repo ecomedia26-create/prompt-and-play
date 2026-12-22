@@ -5,7 +5,8 @@ import { FIELDS, type Field } from '../data/playground'
 import { usePgField } from '../lib/pgState'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
-import { markKitDone, useKitName } from '../lib/kit'
+import { markKitDone, setKitData, useKitName } from '../lib/kit'
+import { KitNext } from './KitNext'
 
 // "כותרת לפוסט": שלוש דרכים לפתוח פוסט (מספר, שאלה, סוד) לפי תחום העסק,
 // ועל כרטיס מעוצב 1080x1350 שמורידים ומעלים. הכול נבנה בדפדפן.
@@ -160,6 +161,7 @@ export function PostTitle() {
       await navigator.clipboard.writeText(text)
       setCopied(true)
       markKitDone('post')
+      setKitData({ headline: text })
       window.setTimeout(() => setCopied(false), 1800)
       party({ x: e.clientX, y: e.clientY })
     } catch {
@@ -177,6 +179,7 @@ export function PostTitle() {
       a.download = 'post-title.png'
       a.click()
       markKitDone('post')
+      setKitData({ headline: text })
       window.setTimeout(() => URL.revokeObjectURL(a.href), 2000)
     }, 'image/png')
     party({ x: e.clientX, y: e.clientY, big: true })
@@ -274,6 +277,7 @@ export function PostTitle() {
           </div>
         </div>
       </div>
+      <KitNext id="post" dark />
     </section>
   )
 }

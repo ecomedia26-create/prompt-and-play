@@ -5,6 +5,7 @@ import { RevealTitle } from './RevealTitle'
 import { FIELDS } from '../data/playground'
 import { usePgField } from '../lib/pgState'
 import { markKitDone, useKitName } from '../lib/kit'
+import { KitNext } from './KitNext'
 import { waLink } from '../lib/brand'
 
 // "העסק שלכם על הבמה": הגולש כותב שם עסק ותחום, ורואה מיד פוסטר מעוצב עם השם שלו.
@@ -285,6 +286,7 @@ export function YourName() {
           </div>
         </div>
       </div>
+      <KitNext id="name" />
     </section>
   )
 }

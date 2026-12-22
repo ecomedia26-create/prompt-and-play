@@ -4,7 +4,8 @@ import { Download, MessageCircle } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
-import { markKitDone, useKitName } from '../lib/kit'
+import { markKitDone, setKitData, useKitName } from '../lib/kit'
+import { KitNext } from './KitNext'
 
 // "קוד סריקה לעסק": קוד QR אמיתי לוואטסאפ או לאתר, על כרטיס מעוצב להורדה ולהדפסה.
 // הקוד נבנה בדפדפן, והמספר או הכתובת לא נשלחים לשום מקום.
@@ -131,6 +132,7 @@ export function QrLab() {
       a.download = 'qr-card.png'
       a.click()
       markKitDone('qr')
+      setKitData({ qr: target })
       window.setTimeout(() => URL.revokeObjectURL(a.href), 2000)
     }, 'image/png')
     party({ x: e.clientX, y: e.clientY, big: true })
@@ -230,6 +232,7 @@ export function QrLab() {
           </div>
         </div>
       </div>
+      <KitNext id="qr" />
     </section>
   )
 }

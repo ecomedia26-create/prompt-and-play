@@ -50,9 +50,51 @@ export function markKitDone(id: string) {
 
 export function resetKit() {
   done = []
+  data = {}
   write(DONE_KEY, '')
+  write(DATA_KEY, '')
   emit()
 }
+
+// מה שהמבקר יצר בכל תחנה, כדי לאסוף הכול ל"דף המותג הראשון"
+export type KitData = { palette?: string[]; headline?: string; qr?: string; score?: number }
+
+const DATA_KEY = 'noga-kit-data'
+
+function readData(): KitData {
+  try {
+    const v = JSON.parse(read(DATA_KEY) || '{}') as KitData
+    return v && typeof v === 'object' ? v : {}
+  } catch {
+    return {}
+  }
+}
+
+let data: KitData = browser ? readData() : {}
+
+export function setKitData(part: KitData) {
+  data = { ...data, ...part }
+  write(DATA_KEY, JSON.stringify(data))
+  emit()
+}
+
+const NO_DATA: KitData = {}
+
+export function useKitData(): KitData {
+  return useSyncExternalStore(
+    subscribe,
+    () => data,
+    () => NO_DATA,
+  )
+}
+
+export const KIT_STATIONS = [
+  { id: 'name', href: '#your-name', title: 'השם שלכם על הבמה' },
+  { id: 'colors', href: '#color-lab', title: 'הצבעים של העסק' },
+  { id: 'post', href: '#post-title', title: 'כותרת לפוסט' },
+  { id: 'qr', href: '#qr-lab', title: 'קוד סריקה' },
+  { id: 'check', href: '#biz-check', title: 'בדיקת עסק' },
+] as const
 
 export function useKitName(): [string, (value: string) => void] {
   const v = useSyncExternalStore(
