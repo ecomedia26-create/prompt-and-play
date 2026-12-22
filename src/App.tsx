@@ -11,6 +11,7 @@ import { YourName } from './components/YourName'
 import { BizCheck } from './components/BizCheck'
 import { SketchReveal } from './components/SketchReveal'
 import { ColorLab } from './components/ColorLab'
+import { QrLab } from './components/QrLab'
 import { TouchSparks } from './components/TouchSparks'
 import { ScrollRainbow } from './components/ScrollRainbow'
 import { Hero } from './components/Hero'
@@ -56,6 +57,7 @@ export default function App() {
         <ColorLab />
         <Playground />
         <BizCheck />
+        <QrLab />
         <SketchReveal />
         <NogaVideo />
         <NogaGuide />
