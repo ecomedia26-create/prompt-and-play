@@ -61,7 +61,7 @@ export function ShareFab() {
         aria-expanded={open}
         aria-label="שיתוף האתר עם חברים"
         title="שתפו עם חברים"
-        className="fixed bottom-[7.25rem] left-3 z-[59] grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-full border border-white/25 bg-[#1c2160]/90 text-white shadow-lg backdrop-blur transition hover:bg-[#262c78] sm:bottom-20 sm:left-5"
+        className="fixed bottom-5 left-[6.75rem] z-[59] grid h-9 w-9 sm:h-11 sm:w-11 place-items-center rounded-full border border-white/25 bg-[#1c2160]/90 text-white shadow-lg backdrop-blur transition hover:bg-[#262c78] sm:bottom-20 sm:left-5"
       >
         {open ? <X className="h-5 w-5" /> : <Share2 className="h-5 w-5" />}
       </button>
@@ -73,7 +73,7 @@ export function ShareFab() {
             initial={{ opacity: 0, y: 10, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.96 }}
-            className="fixed bottom-[11.5rem] left-6 z-[61] w-60 rounded-2xl border border-white/15 bg-[#14183f]/95 p-2 shadow-2xl backdrop-blur-xl sm:bottom-[8.25rem] sm:left-5"
+            className="fixed bottom-16 left-3 z-[61] w-60 rounded-2xl border border-white/15 bg-[#14183f]/95 p-2 shadow-2xl backdrop-blur-xl sm:bottom-[8.25rem] sm:left-5"
           >
             <p className="px-3 pt-1.5 pb-2 text-xs text-white/60">שתפו את Prompt & Play עם חברים</p>
             <a
