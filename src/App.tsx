@@ -9,6 +9,10 @@ import { Footer } from './components/Footer'
 import { Header } from './components/Header'
 import { YourName } from './components/YourName'
 import { BizCheck } from './components/BizCheck'
+import { SketchReveal } from './components/SketchReveal'
+import { ColorLab } from './components/ColorLab'
+import { TouchSparks } from './components/TouchSparks'
+import { ScrollRainbow } from './components/ScrollRainbow'
 import { Hero } from './components/Hero'
 import { HowItWorks } from './components/HowItWorks'
 import { Legal } from './components/Legal'
@@ -43,12 +47,16 @@ export default function App() {
       {!reduced && <CloudSky lite={touch} />}
       {!reduced && !touch && <AngelDust />}
       {!reduced && <PaperPlane touch={touch} />}
+      {!reduced && <ScrollRainbow />}
+      {!reduced && <TouchSparks />}
       <Header />
       <main>
         <Hero />
         <YourName />
+        <ColorLab />
         <Playground />
         <BizCheck />
+        <SketchReveal />
         <NogaVideo />
         <NogaGuide />
         <Presenters />
