@@ -4,7 +4,8 @@ import { Check, Copy, MessageCircle, Shuffle } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
-import { markKitDone, useKitName } from '../lib/kit'
+import { markKitDone, setKitData, useKitName } from '../lib/kit'
+import { KitNext } from './KitNext'
 
 // "הצבעים של העסק שלכם": בוחרים גוון ואווירה ומקבלים פלטת צבעים שלמה, על דוגמת אתר חיה.
 // הכול חשבון צבעים בדפדפן (גוון, רוויה, בהירות ויחס ניגודיות), בלי שרת ובלי שמירת נתונים.
@@ -108,6 +109,7 @@ export function ColorLab() {
     void navigator.clipboard?.writeText(hex).catch(() => undefined)
     setCopied(hex)
     markKitDone('colors')
+    setKitData({ palette: [p.primary, p.second, p.accent, p.bg, p.ink] })
     party({ x: e.clientX, y: e.clientY })
     window.setTimeout(() => setCopied((c) => (c === hex ? null : c)), 1400)
   }
@@ -300,6 +302,7 @@ export function ColorLab() {
           </div>
         </div>
       </div>
+      <KitNext id="colors" dark />
     </section>
   )
 }
