@@ -4,6 +4,7 @@ import { Check, Copy, MessageCircle, Shuffle } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
+import { markKitDone, useKitName } from '../lib/kit'
 
 // "הצבעים של העסק שלכם": בוחרים גוון ואווירה ומקבלים פלטת צבעים שלמה, על דוגמת אתר חיה.
 // הכול חשבון צבעים בדפדפן (גוון, רוויה, בהירות ויחס ניגודיות), בלי שרת ובלי שמירת נתונים.
@@ -93,7 +94,7 @@ const NAMES: { key: keyof Palette; label: string }[] = [
 export function ColorLab() {
   const [hue, setHue] = useState(262)
   const [mood, setMood] = useState('warm')
-  const [name, setName] = useState('')
+  const [name, setName] = useKitName()
   const [copied, setCopied] = useState<string | null>(null)
 
   const p = useMemo(() => build(hue, mood), [hue, mood])
@@ -106,6 +107,7 @@ export function ColorLab() {
   const copy = (hex: string, e: MouseEvent) => {
     void navigator.clipboard?.writeText(hex).catch(() => undefined)
     setCopied(hex)
+    markKitDone('colors')
     party({ x: e.clientX, y: e.clientY })
     window.setTimeout(() => setCopied((c) => (c === hex ? null : c)), 1400)
   }

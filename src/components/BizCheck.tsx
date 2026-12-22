@@ -4,6 +4,7 @@ import { Check, MessageCircle, RotateCcw, X } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
+import { markKitDone } from '../lib/kit'
 
 // "בדיקת עסק בחצי דקה": חמש שאלות כן/לא, הערכה מהירה ושלושה צעדים. הכול בדפדפן, בלי שמירת נתונים.
 
@@ -33,7 +34,10 @@ export function BizCheck() {
 
   // סיום הבדיקה מקבל קונפטי
   useEffect(() => {
-    if (done) party({ big: true })
+    if (done) {
+      party({ big: true })
+      markKitDone('check')
+    }
   }, [done])
 
   const R = 54

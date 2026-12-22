@@ -4,6 +4,7 @@ import { Download, MessageCircle, Sparkles } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
 import { FIELDS } from '../data/playground'
 import { usePgField } from '../lib/pgState'
+import { markKitDone, useKitName } from '../lib/kit'
 import { waLink } from '../lib/brand'
 
 // "העסק שלכם על הבמה": הגולש כותב שם עסק ותחום, ורואה מיד פוסטר מעוצב עם השם שלו.
@@ -121,7 +122,7 @@ async function drawPoster(name: string, fieldId: string, look: Look) {
 }
 
 export function YourName() {
-  const [name, setName] = useState('')
+  const [name, setName] = useKitName()
   const [field, setField] = usePgField()
   const [lookId, setLookId] = useState('night')
   const [busy, setBusy] = useState(false)
@@ -145,6 +146,7 @@ export function YourName() {
       a.href = c.toDataURL('image/png')
       a.download = 'poster.png'
       a.click()
+      markKitDone('name')
     } finally {
       setBusy(false)
     }

@@ -5,6 +5,7 @@ import { FIELDS, type Field } from '../data/playground'
 import { usePgField } from '../lib/pgState'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
+import { markKitDone, useKitName } from '../lib/kit'
 
 // "כותרת לפוסט": שלוש דרכים לפתוח פוסט (מספר, שאלה, סוד) לפי תחום העסק,
 // ועל כרטיס מעוצב 1080x1350 שמורידים ומעלים. הכול נבנה בדפדפן.
@@ -125,7 +126,7 @@ export function PostTitle() {
   const [kind, setKind] = useState(KINDS[0].id)
   const [n, setN] = useState(0)
   const [custom, setCustom] = useState<string | null>(null)
-  const [name, setName] = useState('')
+  const [name, setName] = useKitName()
   const [look, setLook] = useState(LOOKS[0].id)
   const [copied, setCopied] = useState(false)
   const ref = useRef<HTMLCanvasElement>(null)
@@ -158,6 +159,7 @@ export function PostTitle() {
     try {
       await navigator.clipboard.writeText(text)
       setCopied(true)
+      markKitDone('post')
       window.setTimeout(() => setCopied(false), 1800)
       party({ x: e.clientX, y: e.clientY })
     } catch {
@@ -174,6 +176,7 @@ export function PostTitle() {
       a.href = URL.createObjectURL(blob)
       a.download = 'post-title.png'
       a.click()
+      markKitDone('post')
       window.setTimeout(() => URL.revokeObjectURL(a.href), 2000)
     }, 'image/png')
     party({ x: e.clientX, y: e.clientY, big: true })
