@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, MessageCircle, RotateCcw, X } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
 import { waLink } from '../lib/brand'
+import { party } from '../lib/party'
 
 // "בדיקת עסק בחצי דקה": חמש שאלות כן/לא, הערכה מהירה ושלושה צעדים. הכול בדפדפן, בלי שמירת נתונים.
 
@@ -29,6 +30,11 @@ export function BizCheck() {
   const score = Math.round((answers.filter(Boolean).length / QUESTIONS.length) * 100)
   const missing = QUESTIONS.filter((_, i) => answers[i] === false)
   const steps = missing.slice(0, 3)
+
+  // סיום הבדיקה מקבל קונפטי
+  useEffect(() => {
+    if (done) party({ big: true })
+  }, [done])
 
   const R = 54
   const C = 2 * Math.PI * R
