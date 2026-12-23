@@ -15,6 +15,7 @@ import { QrLab } from './components/QrLab'
 import { PostTitle } from './components/PostTitle'
 import { ThemeBar } from './components/ThemeBar'
 import { StarterKit } from './components/StarterKit'
+import { Showcase } from './components/Showcase'
 import { TouchSparks } from './components/TouchSparks'
 import { ScrollRainbow } from './components/ScrollRainbow'
 import { Hero } from './components/Hero'
@@ -58,6 +59,7 @@ export default function App() {
         <Hero />
         <ThemeBar />
         <StarterKit />
+        <Showcase />
         <YourName />
         <ColorLab />
         <Playground />
