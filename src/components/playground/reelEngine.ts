@@ -16,9 +16,9 @@ export type Look = {
 }
 
 export const LOOKS: Look[] = [
-  { id: 'clean', label: 'נקי', hint: 'מעברים רכים, טקסט ברור', slideS: 2.8, fadeS: 0.5 },
-  { id: 'cinema', label: 'קולנועי', hint: 'תנועה איטית, גוון חם', slideS: 3.4, fadeS: 0.8 },
-  { id: 'punch', label: 'אנרגטי', hint: 'קצב מהיר, הבזק בין תמונות', slideS: 2.0, fadeS: 0.22 },
+  { id: 'clean', label: 'נקי', hint: 'מעברים רכים, טקסט ברור', slideS: 3.2, fadeS: 1.0 },
+  { id: 'cinema', label: 'קולנועי', hint: 'תנועה איטית, גוון חם', slideS: 3.8, fadeS: 1.4 },
+  { id: 'punch', label: 'אנרגטי', hint: 'קצב מהיר, מעבר בהחלקה', slideS: 2.3, fadeS: 0.6 },
 ]
 
 export type Prepared = { im: HTMLImageElement; bg: HTMLCanvasElement; tall: boolean }
@@ -77,9 +77,9 @@ export async function prepare(url: string): Promise<Prepared> {
 
 const clamp = (v: number) => Math.min(1, Math.max(0, v))
 const outCubic = (t: number) => 1 - Math.pow(1 - clamp(t), 3)
-const inOut = (t: number) => {
+const inOutCubic = (t: number) => {
   const x = clamp(t)
-  return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2
+  return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2
 }
 const outBack = (t: number) => {
   const x = clamp(t) - 1
@@ -103,7 +103,8 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
 
 function photo(ctx: CanvasRenderingContext2D, pr: Prepared, p: number, i: number, look: Look) {
   const { im } = pr
-  const e = inOut(p)
+  // תנועה במהירות קבועה: המצלמה לא נעצרת בזמן המעבר, וכך התמונות נשפכות אחת לשנייה.
+  const e = clamp(p)
   // ארבע תנועות מצלמה שמתחלפות, כדי שלא כל התמונות יזוזו אותו דבר.
   const kind = i % 4
   const amp = look.id === 'punch' ? 0.12 : look.id === 'cinema' ? 0.07 : 0.085
@@ -290,20 +291,44 @@ export function drawFrame(ctx: CanvasRenderingContext2D, sc: Scene, sec: number)
   const n = sc.slides.length
   const i = Math.min(n, Math.floor(sec / look.slideS))
   const local = sec - i * look.slideS
-  slideLayer(ctx, sc, i, local)
-  if (i >= n) return
-  // המעבר: התמונה הבאה (או כרטיס הסיום) עולה מעל הנוכחית.
   const into = local - (look.slideS - look.fadeS)
-  if (into <= 0) return
-  const k = into / look.fadeS
-  ctx.save()
-  ctx.globalAlpha = inOut(k)
-  slideLayer(ctx, sc, i + 1, into - look.fadeS)
-  ctx.restore()
-  if (look.id === 'punch') {
-    ctx.fillStyle = `rgba(255,255,255,${0.55 * Math.sin(Math.PI * clamp(k))})`
-    ctx.fillRect(0, 0, W, H)
+  if (i >= n || into <= 0) {
+    slideLayer(ctx, sc, i, local)
+    return
   }
+  // המעבר: שתי התמונות זזות יחד. היוצאת ממשיכה בתנועה שלה, והנכנסת מגיעה כבר בתנועה.
+  const k = into / look.fadeS
+  const nextLocal = into - look.fadeS
+  if (look.id === 'punch') {
+    // החלקה: התמונה היוצאת נדחפת הצידה והבאה נכנסת צמוד אליה, עם האטה רכה בסוף.
+    const e = inOutCubic(k)
+    ctx.save()
+    ctx.translate(-W * e, 0)
+    slideLayer(ctx, sc, i, local)
+    ctx.restore()
+    ctx.save()
+    ctx.translate(W * (1 - e), 0)
+    slideLayer(ctx, sc, i + 1, nextLocal)
+    ctx.restore()
+    return
+  }
+  // התמוססות עם עומק: היוצאת מתקרבת מעט, והנכנסת מתיישבת למקומה מתוך קירוב קל.
+  const x = clamp(k)
+  const e = x * x * (3 - 2 * x)
+  const grow = look.id === 'cinema' ? 0.07 : 0.05
+  ctx.save()
+  ctx.translate(W / 2, H / 2)
+  ctx.scale(1 + grow * e, 1 + grow * e)
+  ctx.translate(-W / 2, -H / 2)
+  slideLayer(ctx, sc, i, local)
+  ctx.restore()
+  ctx.save()
+  ctx.globalAlpha = e
+  ctx.translate(W / 2, H / 2)
+  ctx.scale(1 + grow * (1 - e), 1 + grow * (1 - e))
+  ctx.translate(-W / 2, -H / 2)
+  slideLayer(ctx, sc, i + 1, nextLocal)
+  ctx.restore()
 }
 
 export function placeholder(ctx: CanvasRenderingContext2D) {
