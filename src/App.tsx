@@ -11,6 +11,7 @@ import { YourName } from './components/YourName'
 import { BizCheck } from './components/BizCheck'
 import { SketchReveal } from './components/SketchReveal'
 import { ColorLab } from './components/ColorLab'
+import { LogoLab } from './components/LogoLab'
 import { QrLab } from './components/QrLab'
 import { PostTitle } from './components/PostTitle'
 import { ThemeBar } from './components/ThemeBar'
@@ -64,6 +65,7 @@ export default function App() {
         <Showcase />
         <YourName />
         <ColorLab />
+        <LogoLab />
         <Playground />
         <BizCheck />
         <QrLab />
