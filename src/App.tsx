@@ -16,6 +16,7 @@ import { PostTitle } from './components/PostTitle'
 import { ThemeBar } from './components/ThemeBar'
 import { StarterKit } from './components/StarterKit'
 import { Showcase } from './components/Showcase'
+import { ReelEntry } from './components/ReelEntry'
 import { TouchSparks } from './components/TouchSparks'
 import { ScrollRainbow } from './components/ScrollRainbow'
 import { Hero } from './components/Hero'
@@ -57,6 +58,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <ReelEntry />
         <ThemeBar />
         <StarterKit />
         <Showcase />

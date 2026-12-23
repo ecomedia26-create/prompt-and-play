@@ -6,7 +6,7 @@ import { Bio, Challenge, Colors, Duel, HookLab, HookTest, Messages, Reels30, Scr
 type Tool = { id: string; label: string; title: string; tip: string; Comp: ComponentType }
 
 const TOOLS: Tool[] = [
-  { id: 'reel', label: 'מחולל רילס', title: 'מהתמונות שלכם לרילס אנכי', tip: 'הכי כיף כאן. שימו שש תמונות, כתבו פתיח, ותקבלו סרטון להורדה.', Comp: ReelMaker },
+  { id: 'reel', label: 'מחולל רילס', title: 'מהתמונות שלכם לרילס אנכי', tip: 'הכי כיף כאן. בוחרים תמונות, כותבים פתיח, בוחרים סגנון, ומורידים סרטון.', Comp: ReelMaker },
   { id: 'week', label: 'תוכנית שבוע', title: 'תוכנית תוכן לשבוע', tip: 'בחרו תחום ותדירות, ותקבלו שבוע מסודר. אפשר להחליף עד שזה מרגיש שלכם.', Comp: WeekPlan },
   { id: 'hooks', label: 'פתיחים', title: 'מעבדת הפתיחים', tip: 'שתי השניות הראשונות מכריעות. התחילו מכאן.', Comp: HookLab },
   { id: 'duel', label: 'איזה פתיח עוצר', title: 'איזה פתיח עוצר גלילה', tip: 'חמישה זוגות. תבחרו, ואני אגיד לכם מה ראיתי.', Comp: Duel },
