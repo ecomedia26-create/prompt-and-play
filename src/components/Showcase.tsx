@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Play, Clapperboard, MonitorSmartphone, Film } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
@@ -9,7 +9,7 @@ import { waLink } from '../lib/brand'
 
 type Reel = { id: string; title: string; tag: string }
 type Site = { id: string; title: string; tag: string }
-type Wide = { id: string; title: string }
+type Wide = { id: string; title: string; tag?: string; yt?: string }
 
 const REELS: Reel[] = [
   { id: 'reel-eco', title: 'פתיח שעוצר גלילה', tag: 'שלנו' },
@@ -28,7 +28,12 @@ const SITES: Site[] = [
   { id: 'sample-therapy', title: 'אתר לקליניקה', tag: 'דוגמה שהכנו' },
 ]
 
+// סרטי פרסומת רחבים: מתנגנים מערוץ היוטיוב של אקו מדיה, כך שהעמוד נשאר קל.
 const WIDES: Wide[] = [
+  { id: 'wide-ad-renovation', title: 'פרסומת לעסק שיפוצים', tag: 'עבודת לקוח', yt: 'nYbf3rD8Nbg' },
+  { id: 'wide-ad-clock', title: 'פרסומת לשעוני נוכחות', tag: 'עבודת לקוח', yt: 'zvlSl0QYtYU' },
+  { id: 'wide-ad-space', title: 'פרסומת עם דמות: חוזרים לארץ', tag: 'עבודת לקוח', yt: 'R_kh9QFxEb8' },
+  { id: 'wide-ad-shop', title: 'סרטון תדמית לחנות קפה ופיצוחים', tag: 'עבודת לקוח', yt: '6XL4nm9B-1o' },
   { id: 'wide-waves', title: 'סגנון יוקרתי: בד וזהב' },
   { id: 'wide-burst', title: 'סגנון אנרגטי: אור ותנועה' },
 ]
@@ -48,11 +53,36 @@ function Tag({ children }: { children: string }) {
   )
 }
 
-function ClipCard({ id, title, tag, wide }: { id: string; title: string; tag?: string; wide?: boolean }) {
+const PLAY_EVENT = 'showcase-play'
+
+function ClipCard({
+  id,
+  title,
+  tag,
+  wide,
+  yt,
+}: {
+  id: string
+  title: string
+  tag?: string
+  wide?: boolean
+  yt?: string
+}) {
   const ref = useRef<HTMLVideoElement>(null)
   const [on, setOn] = useState(false)
 
+  // סרטון יוטיוב נסגר כשסרטון אחר מתחיל להתנגן.
+  useEffect(() => {
+    if (!yt) return
+    const stop = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== id) setOn(false)
+    }
+    window.addEventListener(PLAY_EVENT, stop)
+    return () => window.removeEventListener(PLAY_EVENT, stop)
+  }, [yt, id])
+
   const start = () => {
+    window.dispatchEvent(new CustomEvent(PLAY_EVENT, { detail: id }))
     // סרטון אחד מתנגן בכל רגע: עוצרים את כל השאר לפני שמתחילים.
     document.querySelectorAll<HTMLVideoElement>('#showcase video').forEach((v) => {
       if (v !== ref.current) v.pause()
@@ -73,18 +103,37 @@ function ClipCard({ id, title, tag, wide }: { id: string; title: string; tag?: s
           wide ? 'aspect-video' : 'aspect-[9/16]'
         }`}
       >
-        <video
-          ref={ref}
-          src={on ? `/showcase/${id}.mp4` : undefined}
-          poster={`/showcase/${id}.jpg`}
-          playsInline
-          loop={wide}
-          muted={wide}
-          controls={on && !wide}
-          preload="none"
-          onPause={() => wide && setOn(false)}
-          className="h-full w-full object-cover"
-        />
+        {yt && on ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&rel=0&playsinline=1`}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            className="h-full w-full border-0"
+          />
+        ) : yt ? (
+          <img
+            src={`/showcase/${id}.jpg`}
+            alt=""
+            loading="lazy"
+            width={960}
+            height={540}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <video
+            ref={ref}
+            src={on ? `/showcase/${id}.mp4` : undefined}
+            poster={`/showcase/${id}.jpg`}
+            playsInline
+            loop={wide}
+            muted={wide}
+            controls={on && !wide}
+            preload="none"
+            onPause={() => wide && setOn(false)}
+            className="h-full w-full object-cover"
+          />
+        )}
         {!on && (
           <button
             type="button"
