@@ -34,6 +34,7 @@ import {
   type LogoMode,
   type LogoSpec,
 } from '../lib/logoDraw'
+import StudioExample from './StudioExample'
 
 // "לוגו ראשון לעסק": שש תבניות אמיתיות לפי השם, הסמל, הגופן והצבעים שבוחרים.
 // הכול מצויר בדפדפן של המבקר, ויורד כקובץ תמונה חד, גם ברקע שקוף.
@@ -355,6 +356,12 @@ export function LogoLab() {
               <a href={wa} target="_blank" rel="noopener noreferrer" className={`${dl} mt-3 bg-[#25D366] text-white`}>
                 <MessageCircle className="h-4 w-4" aria-hidden="true" /> רוצה לוגו שמעוצב רק לי
               </a>
+              <StudioExample
+                light
+                id="studio-logo-motion"
+                title="לוגו שזז"
+                text="כך לוגו נפתח בסוף סרטון. זה הלוגו שלנו, והנפשנו אותו בסטודיו. 3 שניות, עם סאונד."
+              />
             </div>
           </div>
         </div>

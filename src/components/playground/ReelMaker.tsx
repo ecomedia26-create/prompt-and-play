@@ -15,6 +15,7 @@ import {
   type Prepared,
   type Scene,
 } from './reelEngine'
+import StudioExample from '../StudioExample'
 
 type Slide = { id: number; url: string; caption: string }
 
@@ -463,6 +464,11 @@ export function ReelMaker() {
           )}
         </Step>
       </div>
+      <StudioExample
+        id="studio-reel-stay"
+        title="רילס לדירת אירוח מול הכינרת"
+        text="צילומים אמיתיים של המקום, כתוביות ועריכה שלנו. 18 שניות, עם סאונד."
+      />
       <EcoCta line="רוצים רילס שצולם ונערך כמו שצריך, עם קול ומוזיקה? זה מה שאנחנו עושים." />
     </div>
   )
