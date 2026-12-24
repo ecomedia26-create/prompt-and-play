@@ -18,7 +18,7 @@ export function ShareRow({ skill }: { skill: Skill }) {
   const [copied, setCopied] = useState(false)
   const { play } = useSound()
   const url = `${BRAND.appUrl}/?skill=${encodeURIComponent(skill.id)}`
-  const text = `${skill.title_he}: סקיל AI חינמי לעסקים מ-Prompt & Play של אקו מדיה`
+  const text = `${skill.title_he}: פרומפט מוכן לעסקים מהמגרש של אקו מדיה`
   const canNativeShare = typeof navigator.share === 'function'
 
   const btn =

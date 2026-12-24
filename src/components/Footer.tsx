@@ -14,7 +14,7 @@ export function Footer() {
         <EcoLogo />
         <div className="flex flex-col items-center gap-3">
           <p className="text-center">
-            Prompt & Play הוא מיזם קהילתי חינמי מבית {BRAND.nameHe}. © {YEAR} כל הזכויות שמורות.
+            Prompt & Play הוא מיזם קהילתי פתוח מבית {BRAND.nameHe}. © {YEAR} כל הזכויות שמורות.
           </p>
           <nav aria-label="מידע משפטי" className="flex flex-wrap justify-center gap-x-4 gap-y-1">
             <button type="button" onClick={() => openLegal('terms')} className={LINK}>

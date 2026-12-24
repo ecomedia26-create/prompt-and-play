@@ -51,7 +51,7 @@ export function Playground() {
             <img src="/noga.webp" alt="נוגה, מנהלת הקריאייטיב של אקו מדיה" width={720} height={1280} loading="lazy" className="aspect-[4/5] w-full object-cover object-top" />
           </div>
           <p className="text-center text-lg text-ink/85 sm:text-right">
-            נוגה מנהלת את הקריאייטיב באקו מדיה. כל הכלים כאן חינמיים, רצים אצלכם בדפדפן וללא הרשמה. בחרו כלי, שחקו, והעתיקו מה שמתאים.
+            נוגה מנהלת את הקריאייטיב באקו מדיה. כל הכלים כאן בלי עלות, רצים אצלכם בדפדפן וללא הרשמה. בחרו כלי, שחקו, והעתיקו מה שמתאים.
           </p>
         </div>
 

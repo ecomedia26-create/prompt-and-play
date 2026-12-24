@@ -3,7 +3,7 @@ import { useRef } from 'react'
 import { useSound } from '../lib/sound'
 
 const ADS = [
-  { src: '/videos/ad1.mp4?v=2', poster: '/videos/ad1.jpg?v=2', title: '26 פרומפטים בחינם' },
+  { src: '/videos/ad1.mp4?v=2', poster: '/videos/ad1.jpg?v=2', title: 'המגרש של אקו מדיה' },
   { src: '/videos/ad2.mp4?v=2', poster: '/videos/ad2.jpg?v=2', title: 'אתרי 5D ובוטים לוואטסאפ' },
 ]
 
@@ -24,7 +24,7 @@ export function AdsReel() {
         פרסומות שהפקנו <span className="whitespace-nowrap">ל-Prompt & Play</span>
       </h3>
       <p className="mx-auto mt-3 max-w-xl font-medium text-white [text-shadow:0_1px_12px_rgba(18,20,70,.45)]">
-        סרטוני AI קצרים לרשתות, עם כתוביות בעברית. ככה זה נראה כשאנחנו עושים את זה בשבילכם.
+        סרטונים קצרים לרשתות, עם כתוביות בעברית. ככה זה נראה כשאנחנו עושים את זה בשבילכם.
       </p>
       <div ref={list} className="mx-auto mt-10 grid max-w-2xl grid-cols-2 gap-4 sm:gap-8">
         {ADS.map((ad, i) => (
