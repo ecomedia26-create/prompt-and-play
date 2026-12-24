@@ -19,6 +19,17 @@ import StudioExample from '../StudioExample'
 
 type Slide = { id: number; url: string; caption: string }
 
+// תבניות מילים לפי תחום: פתיח, כתובית לכל תמונה ושורת סיום. הכול נשאר פתוח לעריכה.
+const TEMPLATES = [
+  { id: 'rest', label: 'מסעדה או קפה', hook: 'ערב אחד, שולחן אחד', end: 'להזמנת שולחן: שלחו הודעה', caps: ['המקום מחכה לכם', 'מנה שמגיעה חמה', 'הרוטב של הבית', 'הקינוח שמזמינים פעמיים', 'מי שמבשל לכם', 'נתראה הערב'] },
+  { id: 'stay', label: 'צימר או דירת נופש', hook: 'הנוף הזה מחכה לכם', end: 'לתאריכים פנויים: שלחו הודעה', caps: ['ככה מתחיל הבוקר', 'המרפסת', 'חדר שנעים לחזור אליו', 'פינה לקפה', 'חמש דקות מכאן', 'מחכים לכם'] },
+  { id: 'hair', label: 'מספרה או יופי', hook: 'לפני שאתם קובעים תור', end: 'לקביעת תור: שלחו הודעה', caps: ['הכיסא מחכה', 'העבודה מקרוב', 'התוצאה', 'הפרטים הקטנים', 'מי שמטפל בכם', 'נתראה בתור הבא'] },
+  { id: 'garden', label: 'גינון', hook: 'ככה נראית גינה אחרי טיפול', end: 'לביקור בגינה שלכם: שלחו הודעה', caps: ['נקודת ההתחלה', 'מנקים ומסדרים', 'שותלים מחדש', 'הדשא חוזר לעצמו', 'פינת ישיבה', 'התוצאה'] },
+  { id: 'build', label: 'שיפוצים ובנייה', hook: 'מהיום הראשון ועד המפתח', end: 'לתיאום ביקור: שלחו הודעה', caps: ['ככה זה התחיל', 'מפרקים', 'בונים מחדש', 'הגימור', 'הפרטים הקטנים', 'הבית מוכן'] },
+  { id: 'shop', label: 'חנות', hook: 'הגיע משהו חדש לחנות', end: 'להזמנה: שלחו הודעה', caps: ['חדש על המדף', 'מקרוב', 'ככה זה נראה אצלכם', 'עוד צבעים', 'אורזים לכם', 'מחכים לכם בחנות'] },
+  { id: 'events', label: 'אירועים', hook: 'ערב שלא שוכחים', end: 'לבדיקת תאריך: שלחו הודעה', caps: ['רגע לפני שמתחילים', 'השולחנות מוכנים', 'האורחים מגיעים', 'הרגע של הערב', 'הפרטים הקטנים', 'עד הפעם הבאה'] },
+] as const
+
 const MAX = 6
 
 const DEMO = {
@@ -37,7 +48,7 @@ const free = (url: string) => {
 
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-3xl bg-white/[0.06] p-4 ring-1 ring-white/10 sm:p-5">
+    <section className="min-w-0 rounded-3xl bg-white/[0.06] p-4 ring-1 ring-white/10 sm:p-5">
       <h4 className="mb-3 flex items-center gap-3 font-display text-lg font-bold text-white">
         <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-noga-sun text-base font-extrabold text-noga-night">
           {n}
@@ -129,10 +140,11 @@ export function ReelMaker() {
 
   const add = (files: FileList | null) => {
     if (!files) return
+    const tpl = TEMPLATES.find((x) => x.id === tplId)
     const next = Array.from(files)
       .filter((f) => f.type.startsWith('image/'))
       .slice(0, MAX - slides.length)
-      .map((f) => ({ id: ++idRef.current, url: URL.createObjectURL(f), caption: '' }))
+      .map((f, i) => ({ id: ++idRef.current, url: URL.createObjectURL(f), caption: tpl?.caps[slides.length + i] ?? '' }))
     if (next.length) {
       clearOut()
       setSlides((s) => [...s, ...next])
@@ -146,6 +158,17 @@ export function ReelMaker() {
     setHook(DEMO.hook)
     setEndLine(DEMO.endLine)
     if (!brand.trim()) setBrand('המסעדה שלכם')
+  }
+
+  const [tplId, setTplId] = useState('')
+  const applyTemplate = (id: string) => {
+    const t = TEMPLATES.find((x) => x.id === id)
+    if (!t) return
+    clearOut()
+    setTplId(id)
+    setHook(t.hook)
+    setEndLine(t.end)
+    setSlides((all) => all.map((x, i) => ({ ...x, caption: t.caps[i] ?? x.caption })))
   }
 
   const drop = (id: number) => {
@@ -210,7 +233,7 @@ export function ReelMaker() {
   return (
     <div id="reel-maker">
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <Step n={1} title="בוחרים תמונות">
             <p className="mb-3 text-sm text-white/70">
               עד שש תמונות מהטלפון או מהמחשב. הן נשארות אצלכם במכשיר ולא עולות לשום מקום.
@@ -292,6 +315,24 @@ export function ReelMaker() {
           </Step>
 
           <Step n={2} title="מילים, סגנון ומוזיקה">
+            <div className="mb-4">
+              <p className="mb-2 text-xs font-semibold text-white/60">אין לכם מילים? בחרו תחום, ונמלא פתיח, כתוביות ושורת סיום. אפשר לערוך הכול.</p>
+              <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="תבניות מילים לפי תחום">
+                {TEMPLATES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    aria-pressed={tplId === t.id}
+                    onClick={() => applyTemplate(t.id)}
+                    className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-bold transition ${
+                      tplId === t.id ? 'bg-noga-sun text-noga-night' : 'bg-white/10 text-white hover:bg-white/20'
+                    }`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+            </div>
             <div className="grid gap-3 sm:grid-cols-2">
               <div>
                 <label htmlFor="rm-hook" className="mb-1.5 block text-xs font-semibold text-white/60">
