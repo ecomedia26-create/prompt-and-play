@@ -1,7 +1,16 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { setPgField } from '../lib/pgState'
+import { ArrowUpLeft } from 'lucide-react'
 import { RevealTitle } from './RevealTitle'
+
+const ORDER = 'https://www.ecomedia.co.il/prezentorim?m=magrash'
+
+const STEPS = [
+  { n: 1, t: 'בוחרים מגיש', d: 'לפי התחום והאופי של העסק שלכם.' },
+  { n: 2, t: 'מספרים לנו מה חשוב', d: 'אנחנו כותבים את התסריט ומקליטים.' },
+  { n: 3, t: 'מקבלים סרטון ערוך', d: 'לאישור שלכם, מוכן להעלאה.' },
+]
 
 type P = { id: string; name: string; role: string; line: string; field: string }
 
@@ -39,15 +48,29 @@ export function Presenters() {
       </div>
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-center text-sm font-semibold tracking-[0.2em] text-noga-teal">הפרזנטורים של נוגה</p>
+        <p className="text-center text-sm font-semibold tracking-[0.2em] text-noga-teal">מגיש לעסק שלכם</p>
         <RevealTitle className="mt-2 text-white [text-shadow:0_2px_30px_rgba(46,230,208,0.25)]">
-          הצוות שעולה לבמה
+          מגיש שמציג את העסק שלכם
         </RevealTitle>
         <p className="mx-auto mt-4 max-w-2xl text-center text-base text-white/75 sm:text-lg">
-          לכל תחום פרזנטור עם קול ואופי משלו, דמויות שנוגה כתבה, עיצבה ומביימת. בחרו אחד, וכל הכלים במגרש יעברו לתחום שלו.
+          דמויות שעיצבנו בסטודיו, לכל אחת קול ואופי משלה. הן מגישות את העסק שלכם בסרטון קצר, ואנחנו כותבים, מקליטים ועורכים.
         </p>
 
-        <ul className="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-7 lg:grid-cols-6">
+        <ol className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
+          {STEPS.map((st) => (
+            <li key={st.n} className="flex items-start gap-3 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-noga-teal font-display text-base font-bold text-noga-night">
+                {st.n}
+              </span>
+              <span className="min-w-0 text-right">
+                <span className="block text-sm font-bold text-white">{st.t}</span>
+                <span className="block text-sm leading-snug text-white/70">{st.d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+
+        <ul className="mt-10 grid grid-cols-2 gap-5 sm:grid-cols-3 sm:gap-7 lg:grid-cols-6">
           {CAST.map((p, i) => {
             const on = active === p.id
             const dim = active !== null && !on
@@ -79,7 +102,7 @@ export function Presenters() {
                       <span className="relative block aspect-[3/4] overflow-hidden rounded-[1.4rem] bg-noga-night">
                         <img
                           src={`/presenters/${p.id}.webp`}
-                          alt={`${p.name}, פרזנטורית של נוגה`}
+                          alt={`${p.name}, דמות מגישה של הסטודיו`}
                           width={480}
                           height={640}
                           loading="lazy"
@@ -106,10 +129,39 @@ export function Presenters() {
                 >
                   {on ? 'נבחר · עובר לכלים' : `הפתיחים של ${p.name}`}
                 </span>
+                <a
+                  href={ORDER}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex min-h-[44px] items-center gap-1 text-sm font-bold text-noga-teal underline-offset-4 hover:underline"
+                >
+                  להזמין את {p.name}
+                  <ArrowUpLeft className="h-4 w-4" aria-hidden="true" />
+                </a>
               </motion.li>
             )
           })}
         </ul>
+
+        <div className="mx-auto mt-12 max-w-2xl rounded-3xl bg-gradient-to-br from-noga-teal/20 to-neon-purple/20 p-6 text-center ring-1 ring-white/15 sm:p-8">
+          <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">רוצים מגיש לסרטון של העסק?</h3>
+          <p className="mt-2 text-base text-white/80">
+            באתר של אקו מדיה מחכים כל המגישים, עם דוגמאות קול. בוחרים, כותבים לנו, ומתחילים.
+          </p>
+          <a
+            href={ORDER}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-presenters-order
+            className="mt-5 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-noga-teal px-7 py-3 text-base font-extrabold text-noga-night shadow-lg transition hover:brightness-110"
+          >
+            לכל המגישים ולהזמנה
+            <ArrowUpLeft className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <p className="mt-4 text-xs leading-relaxed text-white/60">
+            המגישים הם דמויות שנוצרו בסטודיו ואינם אנשים אמיתיים. הם מגישים את העסק שלכם, והם לא לקוחות שממליצים עליו.
+          </p>
+        </div>
       </div>
     </section>
   )
