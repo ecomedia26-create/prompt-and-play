@@ -1,21 +1,24 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Volume2, VolumeX } from 'lucide-react'
+import { Menu, Volume2, VolumeX, X } from 'lucide-react'
+import { useState } from 'react'
 import { BRAND } from '../lib/brand'
 import { useSound } from '../lib/sound'
 import { EcoLogo } from './EcoLogo'
 
 const NAV = [
+  { href: '#starter-kit', label: 'ערכת פתיחה' },
+  { href: '#pg-reel', label: 'מחולל רילס' },
+  { href: '#showcase', label: 'דוגמאות' },
   { href: '#playground', label: 'המגרש של נוגה' },
   { href: '#cast', label: 'הפרזנטורים' },
   { href: '#library', label: 'הספרייה' },
-  { href: '#how', label: 'איך זה עובד' },
-  { href: '#tips', label: 'טיפים' },
   { href: '#agency', label: 'אקו מדיה' },
 ]
 
 export function Header() {
   const { enabled, toggle } = useSound()
   const { scrollY } = useScroll()
+  const [menu, setMenu] = useState(false)
   const bg = useTransform(scrollY, [0, 120], ['rgba(22,26,74,0.25)', 'rgba(22,26,74,0.8)'])
 
   return (
@@ -23,7 +26,7 @@ export function Header() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <EcoLogo />
         <nav aria-label="ניווט ראשי" className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-sm text-white/80">
+          <ul className="flex items-center gap-5 text-sm xl:gap-7 text-white/80">
             {NAV.map((n) => (
               <li key={n.href}>
                 <a href={n.href} className="transition hover:text-white">
@@ -54,14 +57,41 @@ export function Header() {
             aria-pressed={enabled}
             aria-label={enabled ? 'כיבוי מוזיקה' : 'הפעלת מוזיקה'}
             title={enabled ? 'כיבוי מוזיקה' : 'הפעלת מוזיקה'}
-            className={`grid h-9 w-9 place-items-center rounded-full border border-white/15 transition hover:bg-white/10 ${
+            className={`grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:bg-white/10 ${
               enabled ? 'text-white' : 'text-white/60'
             }`}
           >
             {enabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </button>
+          <button
+            type="button"
+            onClick={() => setMenu((m) => !m)}
+            aria-expanded={menu}
+            aria-controls="mobile-nav"
+            aria-label={menu ? 'סגירת התפריט' : 'פתיחת התפריט'}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition hover:bg-white/10 lg:hidden"
+          >
+            {menu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+      {menu && (
+        <nav id="mobile-nav" aria-label="ניווט ראשי בנייד" className="border-t border-white/10 bg-[#161a4a]/95 px-4 pb-4 pt-2 lg:hidden">
+          <ul className="grid grid-cols-2 gap-2">
+            {NAV.map((n) => (
+              <li key={n.href}>
+                <a
+                  href={n.href}
+                  onClick={() => setMenu(false)}
+                  className="flex min-h-12 items-center justify-center rounded-2xl bg-white/10 px-3 text-center text-sm font-semibold text-white transition hover:bg-white/20"
+                >
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </motion.header>
   )
 }

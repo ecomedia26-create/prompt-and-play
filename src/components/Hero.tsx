@@ -87,7 +87,7 @@ export function Hero() {
           className="mx-auto mb-6 inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-[#141846]/45 py-1.5 pe-4 ps-1.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-[#141846]/65"
         >
           <img src="/noga.webp" alt="" aria-hidden width={32} height={32} className="h-8 w-8 rounded-full border-2 border-noga-teal object-cover object-top" />
-          <span>המגרש של נוגה: כלים חינמיים ליצירה</span>
+          <span>המגרש של נוגה: כלים ליצירה, בלי עלות</span>
           <span aria-hidden className="text-noga-teal">←</span>
         </motion.a>
         <div className="[perspective:900px]">
@@ -116,7 +116,7 @@ export function Hero() {
           transition={{ delay: 0.3 }}
           className="mx-auto mt-5 max-w-xl text-xl font-medium leading-snug text-white [text-shadow:0_1px_10px_rgba(18,20,70,.45)] sm:text-2xl"
         >
-          {FREE} פרומפטים מוכנים שעושים עבודה אמיתית לעסק שלכם. בחינם.
+          רילס, לוגו, צבעים וכותרות לעסק שלכם. יוצרים בדקה, בלי הרשמה ובלי עלות.
         </motion.p>
 
         <motion.form

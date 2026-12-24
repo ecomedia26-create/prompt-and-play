@@ -6,7 +6,7 @@ import { copyText } from '../lib/copy'
 import { useSound } from '../lib/sound'
 import { WhatsAppIcon } from './WhatsAppIcon'
 
-const TEXT = 'מצאתי אתר עם פרומפטים מוכנים ל-AI לעסקים, בעברית ובחינם. שווה להציץ:'
+const TEXT = 'מצאתי מגרש של כלים ליצירת תוכן לעסק: רילס, לוגו, צבעים וכותרות. שווה להציץ:'
 
 function FacebookIcon({ className = '' }: { className?: string }) {
   return (

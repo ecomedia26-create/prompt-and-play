@@ -97,7 +97,7 @@ export function AssistantChat() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         aria-expanded={open}
-        aria-label={open ? 'סגירת העוזר' : 'פתיחת עוזר ה-AI'}
+        aria-label={open ? 'סגירת העוזר' : 'פתיחת העוזר'}
         title={open ? undefined : 'לא בטוחים? שאלו את העוזר'}
         className="fixed bottom-5 right-5 z-[58] flex items-center gap-2 rounded-full border border-white/20 bg-[#1c2160]/90 p-3 text-sm font-semibold text-white shadow-lg shadow-black/20 backdrop-blur"
       >
@@ -108,7 +108,7 @@ export function AssistantChat() {
         {open && (
           <motion.div
             role="dialog"
-            aria-label="עוזר ה-AI של אקו מדיה"
+            aria-label="העוזר של אקו מדיה"
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}

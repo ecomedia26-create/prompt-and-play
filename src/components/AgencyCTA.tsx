@@ -151,9 +151,9 @@ const PANELS: { kicker: string; title: string; text: string; chips: string[]; de
   },
   {
     kicker: '02',
-    title: 'סרטוני AI',
-    text: 'פרסומות וידאו קולנועיות ב-AI, מהרעיון והתסריט ועד הגרסה הסופית לרשתות.',
-    chips: ['Runway', 'Kling', 'Suno', 'עריכה'],
+    title: 'סרטוני פרסומת',
+    text: 'פרסומות וידאו קולנועיות, מהרעיון והתסריט ועד הגרסה הסופית לרשתות.',
+    chips: ['תסריט', 'קריינות', 'מוזיקה', 'עריכה'],
     demo: <DemoVideo />,
   },
   {
@@ -216,7 +216,7 @@ export function AgencyCTA() {
           {BRAND.nameHe} · <span dir="ltr">{BRAND.nameEn}</span>
         </p>
         <RevealTitle className="mt-2">מה אנחנו בונים</RevealTitle>
-        <p className="mx-auto mt-3 max-w-2xl text-lg font-medium text-white [text-shadow:0_1px_12px_rgba(18,20,70,.45)]">הפרומפטים בחינם. כשתרצו את הגרסה המלאה, בהתאמה למותג שלכם, אנחנו כאן.</p>
+        <p className="mx-auto mt-3 max-w-2xl text-lg font-medium text-white [text-shadow:0_1px_12px_rgba(18,20,70,.45)]">המגרש פתוח לכולם. כשתרצו את הגרסה המלאה, בהתאמה למותג שלכם, אנחנו כאן.</p>
       </div>
 
       {wide ? (
