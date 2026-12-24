@@ -5,7 +5,7 @@ import { FIELDS, type Field } from '../data/playground'
 import { usePgField } from '../lib/pgState'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
-import { markKitDone, setKitData, useKitName } from '../lib/kit'
+import { markKitDone, setKitData, useKitData, useKitName } from '../lib/kit'
 import { KitNext } from './KitNext'
 
 // "כותרת לפוסט": שלוש דרכים לפתוח פוסט (מספר, שאלה, סוד) לפי תחום העסק,
@@ -46,11 +46,35 @@ const KINDS: Kind[] = [
   },
 ]
 
-const LOOKS = [
+type Look = { id: string; label: string; bg: string[]; text: string; accent: string; dot: string }
+
+const LOOKS: Look[] = [
   { id: 'night', label: 'לילה', bg: ['#141846', '#3B1D8F'], text: '#FFFFFF', accent: '#FFD23F', dot: '#2EE6D0' },
   { id: 'sun', label: 'שמש', bg: ['#FFD23F', '#FF9EC7'], text: '#141846', accent: '#5B2BD9', dot: '#FFFFFF' },
   { id: 'mint', label: 'מנטה', bg: ['#2EE6D0', '#6574D8'], text: '#141846', accent: '#FFFFFF', dot: '#FFD23F' },
 ]
+
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
+
+function lum(hex: string) {
+  const [r, g, b] = rgb(hex).map((v) => {
+    const x = v / 255
+    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4
+  })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+// מראה בצבעים שנבחרו במעבדת הצבעים. הרקע מתרחק מצבע הטקסט, כך שהכותרת נשארת קריאה
+function brandLook(palette?: string[]): Look | null {
+  if (!palette || palette.length < 3 || !palette.every((c) => /^#[0-9a-f]{6}$/i.test(c))) return null
+  const [primary, second, accent] = palette
+  const dark = 1.05 / (lum(primary) + 0.05) >= (lum(primary) + 0.05) / (lum('#141414') + 0.05)
+  const to = dark ? 0 : 255
+  const far = `#${rgb(primary)
+    .map((v) => Math.round(v + (to - v) * 0.35).toString(16).padStart(2, '0'))
+    .join('')}`
+  return { id: 'brand', label: 'הצבעים שלי', bg: [primary, far], text: dark ? '#FFFFFF' : '#141414', accent, dot: second }
+}
 
 const W = 1080
 const H = 1350
@@ -70,7 +94,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
   return out
 }
 
-function draw(canvas: HTMLCanvasElement, text: string, name: string, look: (typeof LOOKS)[number]) {
+function draw(canvas: HTMLCanvasElement, text: string, name: string, look: Look, logo: HTMLImageElement | null) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const g = ctx.createLinearGradient(0, 0, W, H)
@@ -102,10 +126,10 @@ function draw(canvas: HTMLCanvasElement, text: string, name: string, look: (type
   for (; size >= 56; size -= 6) {
     ctx.font = `800 ${size}px Rubik, Heebo, sans-serif`
     lines = wrap(ctx, text, box)
-    if (lines.length <= 6 && lines.every((l) => ctx.measureText(l).width <= box)) break
+    if (lines.length * size * 1.18 <= (logo ? 800 : 880) && lines.length <= 6 && lines.every((l) => ctx.measureText(l).width <= box)) break
   }
   const lh = size * 1.18
-  const top = (H - lines.length * lh) / 2 + size * 0.8 - 30
+  const top = (H - (logo ? 190 : 0) - lines.length * lh) / 2 + size * 0.8 - 30
 
   ctx.fillStyle = look.accent
   ctx.fillRect(W - pad - 150, top - size - 44, 150, 16)
@@ -113,7 +137,18 @@ function draw(canvas: HTMLCanvasElement, text: string, name: string, look: (type
   ctx.fillStyle = look.text
   lines.forEach((l, i) => ctx.fillText(l, W - pad, top + i * lh))
 
-  if (name) {
+  if (logo) {
+    // הלוגו נשמר על רקע בהיר, לכן הוא יושב על כרטיס לבן
+    const s = 230
+    ctx.fillStyle = '#FFFFFF'
+    ctx.beginPath()
+    ctx.roundRect(W - pad - s, H - 80 - s, s, s, 36)
+    ctx.fill()
+    ctx.save()
+    ctx.clip()
+    ctx.drawImage(logo, W - pad - s, H - 80 - s, s, s)
+    ctx.restore()
+  } else if (name) {
     ctx.font = '700 46px Heebo, sans-serif'
     ctx.fillStyle = look.text
     ctx.globalAlpha = 0.85
@@ -128,7 +163,10 @@ export function PostTitle() {
   const [n, setN] = useState(0)
   const [custom, setCustom] = useState<string | null>(null)
   const [name, setName] = useKitName()
-  const [look, setLook] = useState(LOOKS[0].id)
+  const kit = useKitData()
+  const [look, setLook] = useState<string | null>(null)
+  const [withLogo, setWithLogo] = useState(true)
+  const [logo, setLogo] = useState<HTMLImageElement | null>(null)
   const [copied, setCopied] = useState(false)
   const ref = useRef<HTMLCanvasElement>(null)
 
@@ -136,19 +174,35 @@ export function PostTitle() {
   const k = KINDS.find((x) => x.id === kind) ?? KINDS[0]
   const suggested = useMemo(() => k.lines[n % k.lines.length](f), [k, n, f])
   const text = (custom ?? suggested).trim()
-  const lk = LOOKS.find((x) => x.id === look) ?? LOOKS[0]
+  // מי שכבר בחר צבעים בערכה מקבל אותם כאן כברירת מחדל
+  const looks = useMemo(() => {
+    const mine = brandLook(kit.palette)
+    return mine ? [mine, ...LOOKS] : LOOKS
+  }, [kit.palette])
+  const lk = looks.find((x) => x.id === look) ?? looks[0]
+
+  useEffect(() => {
+    let live = true
+    const im = new Image()
+    im.onload = () => live && setLogo(im)
+    if (kit.logo) im.src = kit.logo
+    return () => {
+      live = false
+      setLogo(null)
+    }
+  }, [kit.logo])
 
   useEffect(() => {
     const c = ref.current
     if (!c) return
     let live = true
-    const go = () => live && draw(c, text || 'הכותרת שלכם תופיע כאן', name.trim(), lk)
+    const go = () => live && draw(c, text || 'הכותרת שלכם תופיע כאן', name.trim(), lk, withLogo ? logo : null)
     go()
     void document.fonts?.ready.then(go)
     return () => {
       live = false
     }
-  }, [text, name, lk])
+  }, [text, name, lk, logo, withLogo])
 
   const pick = (fn: () => void) => {
     setCustom(null)
@@ -176,7 +230,7 @@ export function PostTitle() {
       if (!blob) return
       const a = document.createElement('a')
       a.href = URL.createObjectURL(blob)
-      a.download = 'post-title.png'
+      a.download = 'post.png'
       a.click()
       markKitDone('post')
       setKitData({ headline: text })
@@ -185,7 +239,7 @@ export function PostTitle() {
     party({ x: e.clientX, y: e.clientY, big: true })
   }
 
-  const wa = waLink(`היי נוגה, הכנתי במגרש כותרת לפוסט: "${text}". אשמח לפוסט מעוצב לעסק שלי.`)
+  const wa = waLink(`היי נוגה, הכנתי במגרש פוסט ראשון: "${text}". אשמח לפוסט מעוצב לעסק שלי.`)
 
   const chip = (on: boolean) =>
     `rounded-full px-4 py-2 text-sm font-bold transition ${on ? 'bg-noga-sun text-noga-night shadow' : 'bg-white/10 text-white hover:bg-white/20'}`
@@ -196,9 +250,9 @@ export function PostTitle() {
     <section id="post-title" dir="rtl" className="relative scroll-mt-24 overflow-hidden bg-noga-night py-14 text-white sm:py-20">
       <div className="relative mx-auto max-w-5xl px-4 sm:px-6">
         <p className="text-center text-sm font-bold tracking-[0.2em] text-noga-teal">מהמשפט הראשון</p>
-        <RevealTitle className="mt-2 text-white">כותרת לפוסט, מוכנה להעלאה</RevealTitle>
+        <RevealTitle className="mt-2 text-white">פוסט ראשון, מוכן לפרסום</RevealTitle>
         <p className="mx-auto mt-4 max-w-xl text-center text-base text-white/80 sm:text-lg">
-          בחרו תחום ודרך לפתוח, שנו את המילים שיהיו שלכם, והורידו כרטיס מעוצב לפיד.
+          בחרו תחום ודרך לפתוח, שנו את המילים שיהיו שלכם, והורידו פוסט בצבעים של העסק ועם הלוגו שלו.
         </p>
 
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
@@ -238,19 +292,43 @@ export function PostTitle() {
             <input id="pt-name" value={name} maxLength={26} onChange={(e) => setName(e.target.value)} placeholder="למשל: הקפה של דני" className={input} />
 
             <p className="mt-5 text-sm font-bold">המראה</p>
-            <div className="mt-2 flex gap-3">
-              {LOOKS.map((x) => (
+            <div className="mt-2 flex flex-wrap gap-3">
+              {looks.map((x) => (
                 <button
                   key={x.id}
                   type="button"
                   aria-label={x.label}
-                  aria-pressed={look === x.id}
+                  aria-pressed={lk.id === x.id}
                   onClick={() => setLook(x.id)}
-                  className={`h-11 w-11 rounded-full border-4 transition ${look === x.id ? 'scale-110 border-white shadow-lg' : 'border-white/20'}`}
+                  className={`h-11 w-11 rounded-full border-4 transition ${lk.id === x.id ? 'scale-110 border-white shadow-lg' : 'border-white/20'}`}
                   style={{ background: `linear-gradient(135deg, ${x.bg[0]}, ${x.bg[1]})` }}
                 />
               ))}
             </div>
+
+            {lk.id === 'brand' && <p className="mt-2 text-sm text-white/65">אלה הצבעים שבחרתם במעבדת הצבעים.</p>}
+            {kit.logo && (
+              <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-3 text-base font-bold">
+                <input type="checkbox" checked={withLogo} onChange={(e) => setWithLogo(e.target.checked)} className="h-5 w-5 accent-noga-sun" />
+                להוסיף את הלוגו שהכנתי
+              </label>
+            )}
+            {(!kit.palette || !kit.logo) && (
+              <p className="mt-4 text-sm leading-relaxed text-white/75">
+                רוצים שהפוסט ייראה שלכם?{' '}
+                {!kit.palette && (
+                  <a href="#color-lab" className="font-bold text-noga-teal underline underline-offset-4">
+                    לבחור צבעים
+                  </a>
+                )}
+                {!kit.palette && !kit.logo && ' · '}
+                {!kit.logo && (
+                  <a href="#logo-lab" className="font-bold text-noga-teal underline underline-offset-4">
+                    להכין לוגו
+                  </a>
+                )}
+              </p>
+            )}
 
             <div className="mt-6 flex flex-wrap gap-3">
               <button type="button" onClick={() => pick(() => setN((v) => v + 1))} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-5 py-3 text-base font-bold text-white transition hover:bg-white/20">
@@ -263,7 +341,7 @@ export function PostTitle() {
               </button>
               <button type="button" onClick={download} disabled={!text} className="inline-flex items-center gap-2 rounded-full bg-noga-sun px-6 py-3 text-base font-bold text-noga-night shadow-lg transition hover:brightness-110 disabled:opacity-40">
                 <Download className="h-5 w-5" aria-hidden="true" />
-                הורדת הכרטיס
+                הורדת הפוסט
               </button>
             </div>
             <a href={wa} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 text-base font-bold text-noga-teal underline-offset-4 hover:underline">
@@ -273,7 +351,7 @@ export function PostTitle() {
           </div>
 
           <div className="mx-auto w-full max-w-sm">
-            <canvas ref={ref} width={W} height={H} className="h-auto w-full rotate-[2deg] rounded-[1.6rem] shadow-2xl transition-transform duration-300 hover:rotate-0" role="img" aria-label={`תצוגת כרטיס עם הכותרת: ${text}`} />
+            <canvas ref={ref} width={W} height={H} className="h-auto w-full rotate-[2deg] rounded-[1.6rem] shadow-2xl transition-transform duration-300 hover:rotate-0" role="img" aria-label={`תצוגת הפוסט עם הכותרת: ${text}`} />
           </div>
         </div>
       </div>
