@@ -251,8 +251,19 @@ export function StarterKit() {
     party({ x: e.clientX, y: e.clientY, big: true })
   }
 
+  // "שלחו לי את הערכה": ההודעה נבנית ממה שהמבקר כבר יצר, והוא זה ששולח אותה
+  const kitLines = [
+    biz && `העסק: ${biz}`,
+    `התחום: ${field.label}`,
+    data.palette?.length && `הצבעים: ${data.palette.slice(0, 5).join(', ')}`,
+    data.headline && `המשפט הפותח: "${data.headline}"`,
+    data.qr && `קוד הסריקה מוביל ל${data.qr.includes('wa.me') ? 'וואטסאפ' : 'אתר'}`,
+    typeof data.score === 'number' && `ציון בדיקת העסק: ${data.score} מתוך 100`,
+  ].filter(Boolean)
   const wa = waLink(
-    `היי נוגה, ${all ? 'סיימתי את' : 'התחלתי את'} ערכת הפתיחה במגרש${biz ? ` לעסק שלי, ${biz}` : ''}. רוצה לראות מה אפשר לעשות לנו באמת.`,
+    count > 0
+      ? `היי נוגה, ${all ? 'סיימתי את' : 'התחלתי את'} ערכת הפתיחה במגרש. זו הערכה שלי:\n${kitLines.join('\n')}\nאשמח לשמוע מה אפשר לעשות איתה.`
+      : `היי נוגה, התחלתי את ערכת הפתיחה במגרש${biz ? ` לעסק שלי, ${biz}` : ''}. אשמח לעזרה.`,
   )
 
   const input =
@@ -365,10 +376,11 @@ export function StarterKit() {
               </button>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-white/70 px-5 py-3 text-base font-bold text-white transition hover:bg-white hover:text-noga-night">
                 <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                {all ? 'הערכה מוכנה, מה הצעד הבא?' : 'רוצה שנוגה תעזור לי'}
+                {count > 0 ? 'שלחו לי את הערכה' : 'רוצה שנוגה תעזור לי'}
               </a>
             </div>
             {!sheetReady && <p className="mt-3 text-sm text-white/60">כתבו שם עסק וסיימו תחנה אחת, והכפתור ייפתח.</p>}
+            {count > 0 && <p className="mt-3 text-sm text-white/60">הכפתור פותח וואטסאפ עם שם העסק, התחום ומה שבחרתם. אתם רואים את ההודעה לפני השליחה.</p>}
           </div>
         </div>
       </div>
