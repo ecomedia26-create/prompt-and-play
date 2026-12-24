@@ -81,7 +81,7 @@ function LogoCanvas({
 }
 
 export function LogoLab() {
-  const [kitName] = useKitName()
+  const [kitName, setKitName] = useKitName()
   const [name, setName] = useState(kitName)
   const [tag, setTag] = useState('')
   const [iconId, setIconId] = useState<string>('letter')
@@ -160,6 +160,8 @@ export function LogoLab() {
     drawLogo(small, layout, spec, 'light')
     setKitData({ logo: small.toDataURL('image/png') })
     markKitDone('logo')
+    // מי שהתחיל מכאן: השם שכתב עובר גם לשאר הערכה
+    if (!kitName.trim() && name.trim()) setKitName(name.trim())
     party({ x: e.clientX, y: e.clientY, big: true })
   }
 

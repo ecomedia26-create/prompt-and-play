@@ -256,6 +256,7 @@ export function StarterKit() {
     biz && `העסק: ${biz}`,
     `התחום: ${field.label}`,
     data.palette?.length && `הצבעים: ${data.palette.slice(0, 5).join(', ')}`,
+    data.logo && 'הלוגו: הכנתי גרסה ראשונה במגרש',
     data.headline && `המשפט הפותח: "${data.headline}"`,
     data.qr && `קוד הסריקה מוביל ל${data.qr.includes('wa.me') ? 'וואטסאפ' : 'אתר'}`,
     typeof data.score === 'number' && `ציון בדיקת העסק: ${data.score} מתוך 100`,
@@ -279,7 +280,7 @@ export function StarterKit() {
         <p className="text-center text-sm font-bold tracking-[0.2em] text-noga-sun">מתחילים כאן</p>
         <RevealTitle className="mt-2 text-white">ערכת פתיחה לעסק שלכם</RevealTitle>
         <p className="mx-auto mt-4 max-w-xl text-center text-base text-white/80 sm:text-lg">
-          כתבו את שם העסק פעם אחת, עברו בין חמש תחנות קצרות, וצאו עם דף מותג ראשון משלכם. בלי עלות ובלי הרשמה.
+          כתבו את שם העסק פעם אחת, עברו בין שש תחנות קצרות, וצאו עם דף מותג ראשון משלכם. בלי עלות ובלי הרשמה.
         </p>
 
         <div className="mx-auto mt-8 max-w-3xl rounded-[2rem] bg-white/5 p-5 ring-1 ring-white/15 backdrop-blur sm:p-7">
