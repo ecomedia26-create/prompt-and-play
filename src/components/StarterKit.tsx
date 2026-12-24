@@ -16,6 +16,7 @@ import { party } from '../lib/party'
 const LOOK: Record<string, { bg: string; ink: string; text: string }> = {
   name: { bg: 'from-[#FF4FA3] to-[#FF9E4F]', ink: 'text-white', text: 'פוסטר ראשון עם שם העסק' },
   colors: { bg: 'from-[#7C3AED] to-[#2E6BFF]', ink: 'text-white', text: 'פלטה עם דוגמת אתר חיה' },
+  logo: { bg: 'from-[#F3F0FA] to-[#C9BEFF]', ink: 'text-noga-night', text: 'שש גרסאות, קובץ חד להורדה' },
   post: { bg: 'from-[#FFD23F] to-[#FF9EC7]', ink: 'text-noga-night', text: 'משפט פותח על כרטיס לפיד' },
   qr: { bg: 'from-[#2EE6D0] to-[#3BA3FF]', ink: 'text-noga-night', text: 'כרטיס לוואטסאפ או לאתר' },
   check: { bg: 'from-[#1E2A78] to-[#5B2BD9]', ink: 'text-white', text: 'חצי דקה, ויודעים מה לסדר' },
@@ -49,7 +50,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, max: number) {
   return out
 }
 
-function drawSheet(canvas: HTMLCanvasElement, name: string, field: string, d: KitData) {
+function drawSheet(canvas: HTMLCanvasElement, name: string, field: string, d: KitData, logo: HTMLImageElement | null) {
   const ctx = canvas.getContext('2d')
   if (!ctx) return
   const accent = d.palette?.[0] ?? '#2EE6D0'
@@ -69,17 +70,26 @@ function drawSheet(canvas: HTMLCanvasElement, name: string, field: string, d: Ki
   ctx.textAlign = 'right'
   const R = W - 84
   const box = W - 168
+  const nameBox = box - (logo ? 250 : 0)
   const muted = 'rgba(255,255,255,0.6)'
 
   ctx.fillStyle = '#FFD23F'
   ctx.font = '700 38px Heebo, sans-serif'
   ctx.fillText('דף המותג הראשון', R, 120)
 
+  // הלוגו שנוצר במחולל, על אריח בהיר בפינה
+  if (logo) {
+    ctx.fillStyle = '#FFFFFF'
+    rr(ctx, 84, 96, 220, 220, 36)
+    ctx.fill()
+    ctx.drawImage(logo, 94, 106, 200, 200)
+  }
+
   ctx.fillStyle = '#FFFFFF'
   let size = 118
   for (; size > 56; size -= 6) {
     ctx.font = `800 ${size}px Rubik, Heebo, sans-serif`
-    if (ctx.measureText(name).width <= box) break
+    if (ctx.measureText(name).width <= nameBox) break
   }
   ctx.fillText(name, R, 250)
   ctx.fillStyle = muted
@@ -181,6 +191,12 @@ function Preview({ id, name, d }: { id: string; name: string; d: KitData }): Rea
         ))}
       </span>
     )
+  if (id === 'logo')
+    return d.logo ? (
+      <img src={d.logo} alt="" width={56} height={56} className="h-14 w-14 rounded-xl bg-white object-contain" />
+    ) : (
+      <span className="font-display text-2xl font-bold">הלוגו שלכם</span>
+    )
   if (id === 'post') return <span className="line-clamp-2 text-base font-bold leading-snug">{d.headline ? `"${d.headline}"` : '"המשפט הפותח שלכם"'}</span>
   if (id === 'qr') return <span className="text-base font-bold">{d.qr ? (d.qr.includes('wa.me') ? 'מוביל לוואטסאפ' : 'מוביל לאתר') : 'לוואטסאפ או לאתר'}</span>
   return <span className="font-display text-2xl font-bold">{typeof d.score === 'number' ? `${d.score} מתוך 100` : 'הציון שלכם'}</span>
@@ -204,9 +220,18 @@ export function StarterKit() {
     const c = ref.current
     if (!c) return
     let live = true
-    const go = () => live && drawSheet(c, biz || 'שם העסק שלכם', field.label, data)
+    let logo: HTMLImageElement | null = null
+    const go = () => live && drawSheet(c, biz || 'שם העסק שלכם', field.label, data, logo)
     go()
     void document.fonts?.ready.then(go)
+    if (data.logo) {
+      const im = new Image()
+      im.onload = () => {
+        logo = im
+        go()
+      }
+      im.src = data.logo
+    }
     return () => {
       live = false
     }
@@ -290,7 +315,7 @@ export function StarterKit() {
           <p className="mt-3 text-center text-sm text-white/60">השם והתחום נשארים אצלכם בדפדפן ועוברים לבד לכל התחנות.</p>
         </div>
 
-        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {KIT_STATIONS.map((s, i) => {
             const ok = done.includes(s.id)
             const look = LOOK[s.id]

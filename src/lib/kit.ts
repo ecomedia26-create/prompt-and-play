@@ -57,7 +57,7 @@ export function resetKit() {
 }
 
 // מה שהמבקר יצר בכל תחנה, כדי לאסוף הכול ל"דף המותג הראשון"
-export type KitData = { palette?: string[]; headline?: string; qr?: string; score?: number }
+export type KitData = { palette?: string[]; headline?: string; qr?: string; score?: number; logo?: string }
 
 const DATA_KEY = 'noga-kit-data'
 
@@ -91,6 +91,7 @@ export function useKitData(): KitData {
 export const KIT_STATIONS = [
   { id: 'name', href: '#your-name', title: 'השם שלכם על הבמה' },
   { id: 'colors', href: '#color-lab', title: 'הצבעים של העסק' },
+  { id: 'logo', href: '#logo-lab', title: 'לוגו ראשון' },
   { id: 'post', href: '#post-title', title: 'כותרת לפוסט' },
   { id: 'qr', href: '#qr-lab', title: 'קוד סריקה' },
   { id: 'check', href: '#biz-check', title: 'בדיקת עסק' },

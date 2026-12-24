@@ -24,7 +24,8 @@ import {
 import { RevealTitle } from './RevealTitle'
 import { waLink } from '../lib/brand'
 import { party } from '../lib/party'
-import { useKitName } from '../lib/kit'
+import { markKitDone, setKitData, useKitName } from '../lib/kit'
+import { KitNext } from './KitNext'
 import {
   LOGO_FONTS,
   LOGO_LAYOUTS,
@@ -153,6 +154,12 @@ export function LogoLab() {
       a.click()
       window.setTimeout(() => URL.revokeObjectURL(a.href), 2000)
     }, 'image/png')
+    // עותק קטן של הלוגו נשמר בדפדפן ונכנס ל"דף המותג הראשון"
+    const small = document.createElement('canvas')
+    small.width = small.height = 360
+    drawLogo(small, layout, spec, 'light')
+    setKitData({ logo: small.toDataURL('image/png') })
+    markKitDone('logo')
     party({ x: e.clientX, y: e.clientY, big: true })
   }
 
@@ -366,6 +373,7 @@ export function LogoLab() {
           </div>
         </div>
       </div>
+      <KitNext id="logo" />
     </section>
   )
 }

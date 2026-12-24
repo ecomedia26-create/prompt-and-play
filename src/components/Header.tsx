@@ -8,6 +8,7 @@ import { EcoLogo } from './EcoLogo'
 const NAV = [
   { href: '#starter-kit', label: 'ערכת פתיחה' },
   { href: '#pg-reel', label: 'מחולל רילס' },
+  { href: '#logo-lab', label: 'לוגו' },
   { href: '#showcase', label: 'דוגמאות' },
   { href: '#playground', label: 'המגרש של נוגה' },
   { href: '#cast', label: 'הפרזנטורים' },
@@ -25,8 +26,8 @@ export function Header() {
     <motion.header style={{ backgroundColor: bg }} className="fixed inset-x-0 top-0 z-50 border-b border-white/10 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <EcoLogo />
-        <nav aria-label="ניווט ראשי" className="hidden lg:block">
-          <ul className="flex items-center gap-5 text-sm xl:gap-7 text-white/80">
+        <nav aria-label="ניווט ראשי" className="hidden xl:block">
+          <ul className="flex items-center gap-6 whitespace-nowrap text-sm text-white/80">
             {NAV.map((n) => (
               <li key={n.href}>
                 <a href={n.href} className="transition hover:text-white">
@@ -69,14 +70,14 @@ export function Header() {
             aria-expanded={menu}
             aria-controls="mobile-nav"
             aria-label={menu ? 'סגירת התפריט' : 'פתיחת התפריט'}
-            className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition hover:bg-white/10 lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white transition hover:bg-white/10 xl:hidden"
           >
             {menu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
       {menu && (
-        <nav id="mobile-nav" aria-label="ניווט ראשי בנייד" className="border-t border-white/10 bg-[#161a4a]/95 px-4 pb-4 pt-2 lg:hidden">
+        <nav id="mobile-nav" aria-label="ניווט ראשי בנייד" className="border-t border-white/10 bg-[#161a4a]/95 px-4 pb-4 pt-2 xl:hidden">
           <ul className="grid grid-cols-2 gap-2">
             {NAV.map((n) => (
               <li key={n.href}>
