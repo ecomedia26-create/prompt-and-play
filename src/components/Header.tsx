@@ -42,7 +42,7 @@ export function Header() {
             href="https://www.ecomedia.co.il/calculator"
             className="whitespace-nowrap rounded-full bg-white px-3.5 py-2 text-xs font-bold text-ink shadow-md shadow-[#141846]/20 transition hover:bg-white/90 sm:px-4 sm:text-sm"
           >
-            קבלו הצעת מחיר
+            <span className="max-[349px]:hidden">קבלו </span>הצעת מחיר
           </a>
           <a
             href={BRAND.siteUrl}
@@ -52,13 +52,14 @@ export function Header() {
           >
             לאתר אקו מדיה ↗
           </a>
+          {/* במסך צר מ-390 אין מקום לשניהם, והתפריט קודם. המוזיקה כבויה כברירת מחדל */}
           <button
             type="button"
             onClick={toggle}
             aria-pressed={enabled}
             aria-label={enabled ? 'כיבוי מוזיקה' : 'הפעלת מוזיקה'}
             title={enabled ? 'כיבוי מוזיקה' : 'הפעלת מוזיקה'}
-            className={`grid h-11 w-11 place-items-center rounded-full border border-white/15 transition hover:bg-white/10 ${
+            className={`grid h-11 w-11 place-items-center rounded-full border border-white/15 transition max-[389px]:hidden hover:bg-white/10 ${
               enabled ? 'text-white' : 'text-white/60'
             }`}
           >
