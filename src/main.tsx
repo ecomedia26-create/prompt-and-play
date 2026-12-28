@@ -10,6 +10,7 @@ import '@fontsource/rubik/700.css'
 import '@fontsource/rubik/800.css'
 import './index.css'
 import App from './App.tsx'
+import { countableUrl } from './lib/gift.ts'
 import { registerServiceWorker } from './lib/install.ts'
 import { SoundProvider } from './lib/sound.tsx'
 
@@ -18,7 +19,8 @@ createRoot(document.getElementById('root')!).render(
     <SoundProvider>
       <App />
       {/* סטטיסטיקות כניסה של Vercel (בלי עוגיות). נאסף רק אחרי הפעלת Web Analytics בפרויקט */}
-      <Analytics />
+      {/* השם שבקישור של פוסטר במתנה לא נשלח לסטטיסטיקה, רק העובדה שנפתח כזה */}
+      <Analytics beforeSend={(e) => ({ ...e, url: countableUrl(e.url) })} />
     </SoundProvider>
   </StrictMode>,
 )

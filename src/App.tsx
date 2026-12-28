@@ -6,6 +6,7 @@ import { AssistantChat } from './components/AssistantChat'
 import { CloudSky } from './components/CloudSky'
 import { CopyFlight } from './components/CopyFlight'
 import { Footer } from './components/Footer'
+import { GiftOpen } from './components/GiftOpen'
 import { Header } from './components/Header'
 import { YourName } from './components/YourName'
 import { BizCheck } from './components/BizCheck'
@@ -89,6 +90,7 @@ export default function App() {
       {!reduced && <Intro />}
       <Accessibility />
       <Legal />
+      <GiftOpen />
     </div>
     </MotionConfig>
   )
