@@ -59,14 +59,15 @@ async function drawPoster(name: string, fieldId: string, look: Look) {
   ctx.fillStyle = g
   ctx.fillRect(0, 0, W, H)
 
-  // עיגולי אור עדינים
+  // עיגולי אור עדינים. במראות הבהירים האור לבן, כי צבע המבטא הכהה נראה שם כמו כתם
+  const glow = look.id === 'sun' || look.id === 'cream' ? '#FFFFFF' : look.accent
   for (const [x, y, r, a] of [
     [180, 220, 360, 0.22],
     [920, 1120, 420, 0.18],
   ] as const) {
     const rg = ctx.createRadialGradient(x, y, 0, x, y, r)
-    rg.addColorStop(0, look.accent)
-    rg.addColorStop(1, 'transparent')
+    rg.addColorStop(0, glow)
+    rg.addColorStop(1, `${glow}00`)
     ctx.globalAlpha = a
     ctx.fillStyle = rg
     ctx.fillRect(0, 0, W, H)

@@ -19,6 +19,14 @@ const QUESTIONS: Q[] = [
   { id: 'contact', ask: 'לקוח יכול לפנות אליכם בלחיצה אחת?', short: 'פנייה', fix: 'כפתור וואטסאפ או טלפון בולט בכל מקום שבו רואים אתכם.' },
 ]
 
+// מי שענה שאין לו אתר לא נשאל איך האתר נפתח בטלפון, אלא מה רואים כשמחפשים אותו שם
+const MOBILE_NO_SITE: Q = {
+  id: 'mobile',
+  ask: 'מי שמחפש אתכם בטלפון מוצא מיד מה אתם עושים?',
+  short: 'טלפון',
+  fix: 'לוודא שמי שמחפש אתכם בטלפון רואה מיד מה אתם עושים ואיך פונים.',
+}
+
 function verdict(score: number) {
   if (score >= 80) return 'הבסיס אצלכם חזק. עכשיו זה הזמן לתוכן שמבליט אתכם.'
   if (score >= 40) return 'יש על מה לבנות. שניים או שלושה צעדים ואתם במקום אחר.'
@@ -27,10 +35,11 @@ function verdict(score: number) {
 
 export function BizCheck() {
   const [answers, setAnswers] = useState<boolean[]>([])
+  const questions = answers[0] === false ? QUESTIONS.map((q) => (q.id === 'mobile' ? MOBILE_NO_SITE : q)) : QUESTIONS
   const step = answers.length
-  const done = step >= QUESTIONS.length
-  const score = Math.round((answers.filter(Boolean).length / QUESTIONS.length) * 100)
-  const missing = QUESTIONS.filter((_, i) => answers[i] === false)
+  const done = step >= questions.length
+  const score = Math.round((answers.filter(Boolean).length / questions.length) * 100)
+  const missing = questions.filter((_, i) => answers[i] === false)
   const steps = missing.slice(0, 3)
 
   // סיום הבדיקה מקבל קונפטי
@@ -66,7 +75,7 @@ export function BizCheck() {
 
         <div className="mt-8 rounded-[2rem] border border-white/15 bg-white/[0.06] p-6 backdrop-blur sm:p-8" aria-live="polite">
           <div className="flex gap-1.5" aria-hidden="true">
-            {QUESTIONS.map((q, i) => (
+            {questions.map((q, i) => (
               <span
                 key={q.id}
                 className={`h-1.5 flex-1 rounded-full transition-colors ${
@@ -79,7 +88,7 @@ export function BizCheck() {
           <AnimatePresence mode="wait" initial={false}>
             {!done ? (
               <motion.div
-                key={QUESTIONS[step].id}
+                key={questions[step].id}
                 initial={{ opacity: 0, x: -24 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 24 }}
@@ -87,9 +96,9 @@ export function BizCheck() {
                 className="mt-8 text-center"
               >
                 <p className="text-sm text-white/60">
-                  שאלה {step + 1} מתוך {QUESTIONS.length}
+                  שאלה {step + 1} מתוך {questions.length}
                 </p>
-                <p className="mt-3 font-display text-2xl font-bold leading-snug sm:text-3xl">{QUESTIONS[step].ask}</p>
+                <p className="mt-3 font-display text-2xl font-bold leading-snug sm:text-3xl">{questions[step].ask}</p>
                 <div className="mt-8 flex justify-center gap-3">
                   <button
                     type="button"
