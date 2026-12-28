@@ -1,5 +1,5 @@
 import Lenis from 'lenis'
-import { isGiftHash } from './gift'
+import { isGiftHash, readGift } from './gift'
 
 // גלילה חלקה ואינרטית במחשב (במובייל נשארת הגלילה הטבעית)
 let lenis: Lenis | null = null
@@ -22,11 +22,12 @@ export function scrollToId(id: string) {
 // קישור ישיר לחלק באתר (למשל /#ads): קפיצה מיידית אחרי שהעמוד נבנה ומדד את עצמו.
 // קופצים פעמיים, כי גובה החלקים (גופנים, הגלילה הצידית) מתייצב רק אחרי רגע
 export function jumpToHash() {
-  // קישור של פוסטר במתנה נפתח במסך משלו, ואין לאן לקפוץ
-  if (isGiftHash(window.location.hash)) return
+  // קישור של פוסטר במתנה נפתח במסך משלו. אם הוא לא תקין, מגיעים לתחנת הפוסטר הרגילה
+  const gift = isGiftHash(window.location.hash)
+  if (gift && readGift(window.location.hash)) return
   let id = ''
   try {
-    id = decodeURIComponent(window.location.hash.slice(1))
+    id = gift ? 'your-name' : decodeURIComponent(window.location.hash.slice(1))
   } catch {
     // קישור פגום לא מפיל את העמוד, פשוט נשארים למעלה
   }

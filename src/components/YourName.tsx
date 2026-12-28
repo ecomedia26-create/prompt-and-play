@@ -151,6 +151,11 @@ export function YourName() {
                 רוצה כזה באמת
               </a>
             </div>
+            {ready && !giftWa && (
+              <p className="mt-3 text-sm text-ink/70" role="status">
+                את השם הזה אי אפשר לשלוח בקישור. אפשר לשנות אותו ולנסות שוב.
+              </p>
+            )}
             {giftWa && (
               <p className="mt-3 text-sm text-ink/70">
                 העסק של מישהו שאתם אוהבים? הכפתור הירוק פותח וואטסאפ, ואתם בוחרים למי לשלוח.

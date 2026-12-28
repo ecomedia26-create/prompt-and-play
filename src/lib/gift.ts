@@ -1,6 +1,7 @@
 import { FIELDS } from '../data/playground'
 import { BRAND } from './brand'
 import { KIT_NAME_MAX } from './kit'
+import { isPolite } from './politeName'
 import { LOOKS } from './poster'
 
 // "מישהו הכין לכם משהו": פוסטר שנשלח בקישור. כל המידע נמצא אחרי ה-# בקישור עצמו,
@@ -40,17 +41,17 @@ function decode(code: string) {
 
 export function giftUrl({ name, field, look }: Gift) {
   const clean = cleanName(name)
-  return clean.length > 1 ? `${BRAND.appUrl}/${PREFIX}${field}.${look}.${encode(clean)}` : null
+  return clean.length > 1 && isPolite(clean) ? `${BRAND.appUrl}/${PREFIX}${field}.${look}.${encode(clean)}` : null
 }
 
-// קישור פגום, ארוך מדי או עם תחום ומראה שלא קיימים: פשוט רואים את האתר הרגיל
+// קישור פגום, ארוך מדי, עם תחום ומראה שלא קיימים או עם שם פוגעני: רואים את תחנת הפוסטר הרגילה, בלי השם
 export function readGift(hash: string): Gift | null {
   if (!isGiftHash(hash) || hash.length > MAX_HASH) return null
   const [field, look, code] = hash.slice(PREFIX.length).split('.')
   if (!code || !FIELDS.some((f) => f.id === field) || !LOOKS.some((l) => l.id === look)) return null
   try {
     const name = cleanName(decode(code))
-    return name.length > 1 ? { name, field, look } : null
+    return name.length > 1 && isPolite(name) ? { name, field, look } : null
   } catch {
     return null
   }
