@@ -6,7 +6,7 @@ import { FIELDS } from '../data/playground'
 import { usePgField } from '../lib/pgState'
 import { markKitDone, useKitName } from '../lib/kit'
 import { KitNext } from './KitNext'
-import { waLink } from '../lib/brand'
+import { BRAND, waLink } from '../lib/brand'
 
 // "העסק שלכם על הבמה": הגולש כותב שם עסק ותחום, ורואה מיד פוסטר מעוצב עם השם שלו.
 // הכול בדפדפן, בלי שרת: התצוגה היא DOM, וההורדה מציירת את אותו פוסטר על קנבס.
@@ -26,7 +26,7 @@ function lineFor(fieldId: string) {
   return { top: f.thing, bottom: `מחפשים "${f.search}"? אנחנו כאן` }
 }
 
-// שובר שם ארוך לשתי שורות לכל היותר, לפי רוחב נמדד בקנבס
+// שובר שם ארוך לשורות, לפי רוחב נמדד בקנבס
 function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
   const words = text.split(/\s+/).filter(Boolean)
   const lines: string[] = []
@@ -39,7 +39,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number) {
     } else cur = next
   }
   if (cur) lines.push(cur)
-  return lines.slice(0, 2)
+  return lines
 }
 
 async function drawPoster(name: string, fieldId: string, look: Look) {
@@ -59,14 +59,15 @@ async function drawPoster(name: string, fieldId: string, look: Look) {
   ctx.fillStyle = g
   ctx.fillRect(0, 0, W, H)
 
-  // עיגולי אור עדינים
+  // עיגולי אור עדינים. במראות הבהירים האור לבן, כי צבע המבטא הכהה נראה שם כמו כתם
+  const glow = look.id === 'sun' || look.id === 'cream' ? '#FFFFFF' : look.accent
   for (const [x, y, r, a] of [
     [180, 220, 360, 0.22],
     [920, 1120, 420, 0.18],
   ] as const) {
     const rg = ctx.createRadialGradient(x, y, 0, x, y, r)
-    rg.addColorStop(0, look.accent)
-    rg.addColorStop(1, 'transparent')
+    rg.addColorStop(0, glow)
+    rg.addColorStop(1, `${glow}00`)
     ctx.globalAlpha = a
     ctx.fillStyle = rg
     ctx.fillRect(0, 0, W, H)
@@ -89,14 +90,14 @@ async function drawPoster(name: string, fieldId: string, look: Look) {
   ctx.fillStyle = look.id === 'sun' ? '#141846' : look.id === 'cream' ? '#f6f1e7' : '#141846'
   ctx.fillText(top, W / 2, 294)
 
-  // שם העסק
+  // שם העסק: מקטינים עד שכל השם נכנס בשתי שורות, ולא חותכים מילים
   let size = 170
   let lines: string[] = []
   do {
     ctx.font = `800 ${size}px Rubik, Heebo, sans-serif`
     lines = wrap(ctx, name, W - 160)
     size -= 10
-  } while (size > 70 && lines.some((l) => ctx.measureText(l).width > W - 160))
+  } while (size > 50 && (lines.length > 2 || lines.some((l) => ctx.measureText(l).width > W - 160)))
   size += 10
   ctx.fillStyle = look.ink
   const lh = size * 1.08
@@ -118,7 +119,11 @@ async function drawPoster(name: string, fieldId: string, look: Look) {
   // חותמת
   ctx.font = '700 34px Heebo, sans-serif'
   ctx.fillStyle = look.accent
-  ctx.fillText('נוצר במגרש של נוגה, אקו מדיה', W / 2, 1230)
+  ctx.fillText('נוצר במגרש של נוגה, אקו מדיה', W / 2, 1186)
+  // כתובת האתר, כדי שמי שקיבל את הפוסטר יוכל להכין אחד משלו
+  ctx.direction = 'ltr'
+  ctx.font = '800 48px Rubik, Heebo, sans-serif'
+  ctx.fillText(BRAND.appDisplay, W / 2, 1250)
   return c
 }
 
@@ -279,8 +284,11 @@ export function YourName() {
               </motion.span>
               <span aria-hidden="true" className="mt-4 h-1.5 w-20 rounded-full" style={{ background: look.accent }} />
               <span className="mt-5 text-base font-medium opacity-85">{bottom}</span>
-              <span className="absolute bottom-5 text-xs font-bold" style={{ color: look.accent }}>
+              <span className="absolute bottom-5 flex flex-col items-center gap-0.5 text-xs font-bold" style={{ color: look.accent }}>
                 נוצר במגרש של נוגה, אקו מדיה
+                <span dir="ltr" className="font-display text-base font-extrabold">
+                  {BRAND.appDisplay}
+                </span>
               </span>
             </motion.div>
           </div>

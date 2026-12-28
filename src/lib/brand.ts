@@ -6,6 +6,7 @@ export const BRAND = {
   siteDisplay: 'ecomedia.co.il',
   // הכתובת הרשמית של Prompt & Play (שיתופים, קישורים קבועים)
   appUrl: 'https://www.promptandplay.co.il',
+  appDisplay: 'promptandplay.co.il',
   phoneDisplay: '053-426-2621',
   phoneIntl: '972534262621',
   banner: 'מיזם קהילתי ליצירת תוכן לעסקים מבית אקו מדיה (Eco Media)',
